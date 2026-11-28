@@ -149,6 +149,45 @@ h3.sec{font:700 30px/1 Gaegu,cursive;color:var(--chalk);margin:34px 4px 12px}
 .passport .slot .badge{position:absolute;right:-7px;top:-9px;font-size:18px;line-height:1}
 .passport .pf{text-align:center;font:700 20px/1.3 Gaegu,cursive;letter-spacing:.5px;color:#7A5A45;margin:6px 0 12px}.passport .pf b{color:#E0587F;font-size:23px}
 @media (max-width:520px){.passport .slot{width:50px;height:50px}.passport .slot svg{width:40px;height:44px}.passport .pnm{font-size:26px}}
+/* my watchlist (same as !watchlist on stream): mint card, covers, watching first */
+.watch.cz{--fc:#A8DDB5;--fd:#CDEFD7;--fe:#6FA885;--rb:#78C08F;--rbb:#5FA877;margin-top:96px}
+.watch.cz .czIn{border-color:#DDF3E3;background-image:linear-gradient(rgba(150,205,165,.2) 1px,transparent 1px),linear-gradient(90deg,rgba(150,205,165,.2) 1px,transparent 1px)}
+.watch .wTop{position:absolute;bottom:100%;margin-bottom:-4px;display:flex;align-items:flex-end;gap:3px;z-index:2}
+.watch .wTop.l{left:70px}.watch .wTop.r{right:70px;flex-direction:row-reverse}
+.watch .disc{width:31px;height:31px;border-radius:50%;margin:0 -8px 0 0;flex:none;transform:rotate(var(--r,-14deg));background:radial-gradient(circle,#FFF8EE 0 3px,#C8C8D8 3.5px 6px,transparent 6.5px),conic-gradient(from 20deg,#E9F0FF,#F9E3F1,#E5F7EF,#FFF3D6,#E9F0FF);box-shadow:0 2px 3px rgba(0,0,0,.15),inset 0 0 0 1.5px rgba(120,120,150,.25)}
+.watch .disc.ghost{background:rgba(255,246,236,.22);box-shadow:none;border:2px dashed rgba(240,255,245,.9);box-sizing:border-box}
+.watch .couch{position:relative;width:90px;height:52px;flex:none;background:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2096%2056%22%3E%3Crect%20x=%2214%22%20y=%2248%22%20width=%225%22%20height=%227%22%20rx=%222%22%20fill=%22%23B98B63%22/%3E%3Crect%20x=%2277%22%20y=%2248%22%20width=%225%22%20height=%227%22%20rx=%222%22%20fill=%22%23B98B63%22/%3E%3Crect%20x=%2210%22%20y=%226%22%20width=%2276%22%20height=%2232%22%20rx=%2214%22%20fill=%22%23B4A2EC%22%20stroke=%22%23FFFFFF%22%20stroke-width=%221.6%22%20stroke-linejoin=%22round%22/%3E%3Crect%20x=%2223%22%20y=%2211%22%20width=%2224%22%20height=%2222%22%20rx=%229%22%20fill=%22%23CFC3F6%22/%3E%3Crect%20x=%2249%22%20y=%2211%22%20width=%2224%22%20height=%2222%22%20rx=%229%22%20fill=%22%23CFC3F6%22/%3E%3Crect%20x=%2210%22%20y=%2230%22%20width=%2276%22%20height=%2220%22%20rx=%229%22%20fill=%22%239F8BE0%22%20stroke=%22%23FFFFFF%22%20stroke-width=%221.6%22%20stroke-linejoin=%22round%22/%3E%3Crect%20x=%2220%22%20y=%2228%22%20width=%2228%22%20height=%2212%22%20rx=%226%22%20fill=%22%23DDD4FA%22/%3E%3Crect%20x=%2248%22%20y=%2228%22%20width=%2228%22%20height=%2212%22%20rx=%226%22%20fill=%22%23DDD4FA%22/%3E%3Crect%20x=%222%22%20y=%2220%22%20width=%2218%22%20height=%2230%22%20rx=%229%22%20fill=%22%23B4A2EC%22%20stroke=%22%23FFFFFF%22%20stroke-width=%221.6%22%20stroke-linejoin=%22round%22/%3E%3Crect%20x=%2276%22%20y=%2220%22%20width=%2218%22%20height=%2230%22%20rx=%229%22%20fill=%22%23B4A2EC%22%20stroke=%22%23FFFFFF%22%20stroke-width=%221.6%22%20stroke-linejoin=%22round%22/%3E%3Crect%20x=%225%22%20y=%2222%22%20width=%2212%22%20height=%226%22%20rx=%223%22%20fill=%22%23CFC3F6%22/%3E%3Crect%20x=%2279%22%20y=%2222%22%20width=%2212%22%20height=%226%22%20rx=%223%22%20fill=%22%23CFC3F6%22/%3E%3Cpath%20d=%22M30%2018.8c1.6-2.6%205.6-1.3%204.9%201.7-.5%202-3%203.6-4.9%204.7-1.9-1.1-4.4-2.7-4.9-4.7-.7-3%203.3-4.3%204.9-1.7z%22%20fill=%22%23F7A8C4%22/%3E%3Ccircle%20cx=%2261%22%20cy=%2222%22%20r=%221.6%22%20fill=%22%23FFFFFF%22/%3E%3Ccircle%20cx=%2254%22%20cy=%2218%22%20r=%221.3%22%20fill=%22%23FFFFFF%22/%3E%3Ccircle%20cx=%2266%22%20cy=%2216%22%20r=%221.3%22%20fill=%22%23FFFFFF%22/%3E%3Cpath%20d=%22M14%2014c5-5%2012-6%2018-5%22%20fill=%22none%22%20stroke=%22%23fff%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20opacity=%22.5%22/%3E%3C/svg%3E") center/contain no-repeat}
+.watch .pop{position:absolute;left:49px;bottom:15px;width:32px;height:38px}
+.watch .pop i{position:absolute;left:0;right:0;bottom:0;height:62%;clip-path:polygon(0 0,100% 0,86% 100%,14% 100%);background:repeating-linear-gradient(90deg,#E8636B 0 6px,#FFF8EE 6px 12px)}
+.watch .pop b{position:absolute;border-radius:50%;background:#FFF3D6;box-shadow:inset -2px -2px 0 #F5D98F}
+.watch .wHead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 18px;font:700 25px/1.2 Gaegu,cursive;letter-spacing:1.5px;color:#4F9A68}
+.watch .wHead img{width:28px;height:28px}
+.watch .wHead .n{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;padding:0 6px;border-radius:999px;background:#E0F4E6;color:#3F8A5A;font:600 14px Fredoka,sans-serif;letter-spacing:0}
+.watch .wHead .now{font:700 16px Gaegu,cursive;letter-spacing:.4px;color:#3F8A5A;background:#EEF9F1;border:2px dashed #B8E2C5;border-radius:999px;padding:2px 10px}
+.watch .wHead .mo{margin-left:auto;font:700 16px Gaegu,cursive;letter-spacing:.3px;color:#3F8A5A;background:#E0F4E6;border-radius:999px;padding:3px 10px;white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
+.watch .wGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px 18px;padding:4px 6px}
+@media (max-width:760px){.watch .wGrid{grid-template-columns:repeat(3,1fr)}}@media (max-width:520px){.watch .wGrid{grid-template-columns:repeat(2,1fr);gap:18px 14px}.watch .wTop.l{left:30px}.watch .wTop.r{right:30px}}
+.watch .wItem{display:flex;flex-direction:column;align-items:center;min-width:0}
+.watch .wPoster{position:relative;width:100%;aspect-ratio:2/3;border-radius:11px;overflow:hidden;box-sizing:border-box;border:3px solid #fff;box-shadow:0 0 0 2.5px #C2E7CD,0 3px 8px rgba(40,100,60,.12);background:var(--g)}
+.watch .wPoster::after{content:"";position:absolute;left:50%;top:50%;width:34%;aspect-ratio:1;transform:translate(-50%,-50%);background:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2040%2040%22%3E%3Cpath%20d=%22M20%204.6c8.6-.2%2015.4%206.6%2015.4%2015.3.1%208.6-6.8%2015.5-15.4%2015.5-8.6.1-15.5-6.9-15.4-15.5C4.6%2011.4%2011.5%204.5%2020%204.6z%22%20fill=%22none%22%20stroke=%22%23fff%22%20stroke-width=%222.8%22%20stroke-linejoin=%22round%22/%3E%3Ccircle%20cx=%2220%22%20cy=%2212.6%22%20r=%223.6%22%20fill=%22%23fff%22/%3E%3Ccircle%20cx=%2220%22%20cy=%2227.4%22%20r=%223.6%22%20fill=%22%23fff%22/%3E%3Ccircle%20cx=%2212.6%22%20cy=%2220%22%20r=%223.6%22%20fill=%22%23fff%22/%3E%3Ccircle%20cx=%2227.4%22%20cy=%2220%22%20r=%223.6%22%20fill=%22%23fff%22/%3E%3Ccircle%20cx=%2220%22%20cy=%2220%22%20r=%221.6%22%20fill=%22%23fff%22/%3E%3C/svg%3E") center/contain no-repeat}
+.watch .wPoster.hasCover::after{display:none}
+.watch .wPoster img.cv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.watch .wNum{position:absolute;left:7px;top:7px;min-width:24px;height:24px;line-height:24px!important;border-radius:999px;background:#fff;color:#4F9A68;font:600 12px/21px Fredoka,sans-serif;text-align:center;padding:0 5px;box-sizing:border-box;z-index:1}
+.watch .wCheck{position:absolute;right:7px;top:7px;width:26px;height:26px;z-index:1}
+.watch .wNowTag{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);white-space:nowrap;background:#fff;color:#4F9A68;border-radius:999px;font:700 15px/1 Gaegu,cursive;padding:5px 10px 4px;z-index:1}
+.watch .wItem.nowing .wPoster{box-shadow:0 0 0 2.5px #78C08F,0 3px 8px rgba(40,100,60,.16)}
+.watch .wName{margin-top:10px;text-align:center;font:600 16px/1.25 Fredoka,sans-serif;color:#3E2A1F;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;width:100%}
+.watch .wDate{margin-top:3px;font:700 16px/1.1 Gaegu,cursive;letter-spacing:.5px;color:#8C6E55;text-align:center;white-space:nowrap}
+.watch .wBtns{display:flex;gap:6px;margin-top:8px;align-items:center}
+.watch .wBtns .soft{padding:6px 12px;font-size:13px;background:#E0F4E6;color:#3F8A5A;white-space:nowrap}.watch .wBtns .soft:hover{background:#CDEDD7}
+.watch .wBtns .btn.x{background:none;border:0;color:#A9C9B4;font-size:18px;cursor:pointer;padding:0 5px}
+.watch .wGhost{width:100%;aspect-ratio:2/3;border-radius:11px;border:2.5px dashed #B8E2C5;background:repeating-linear-gradient(135deg,#F3FBF5 0 8px,#E6F6EA 8px 16px);display:flex;align-items:center;justify-content:center;box-sizing:border-box}
+.watch .wGhost img{width:30%;opacity:.7}
+.watch .wForms{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}@media (max-width:620px){.watch .wForms{grid-template-columns:1fr}}
+.watch .wForms .radd{display:flex;gap:10px;align-items:center}.watch .wForms .radd input{flex:1;min-width:0;width:auto}
+.watch .wForms input{border-color:#B8E2C5}.watch .wForms .big{background:#78C08F;box-shadow:0 3px 0 #5FA877}
+.watch .gbpages{margin-top:22px}.watch .gbpages .soft{background:#E0F4E6;color:#3F8A5A}.watch .gbpages .soft:hover{background:#CDEDD7}.watch .shfoot{text-align:center}
+.watch .shfoot b{color:#3F8A5A}
 /* my bookshelf */
 .shelf.cz{--fc:#F7A8C4;--fd:#FFC6DA;--fe:#B06A80;--rb:#EC8DAE;--rbb:#D9739A;margin-top:96px}
 .shelf .bkTop{position:absolute;bottom:100%;margin-bottom:-4px;display:flex;align-items:flex-end;gap:2px;z-index:2}
@@ -300,7 +339,7 @@ main{padding-bottom:110px}
   </div>
   <div class="feet"><i></i><i></i></div>
 </div>
-<div id="ver">cafe website · version 11/26 c</div>
+<div id="ver">cafe website · version 11/28 d</div>
 <div class="chatbox collapsed" id="chatbox">
   <button class="chead" id="chatBtn" aria-expanded="false"><span class="cdot" id="chatDot"></span><span>cafe chat</span> <span class="ctag">twitch chat</span><span class="carrow">▲</span></button>
   <div class="cframe" id="chatFrame">
@@ -455,6 +494,7 @@ function demoClient() {
     pearlpanda: { login: "pearlpanda", twitch_id: "3", display: "pearlpanda", tasks: [{ text: "read 20 pages", done: false }, { text: "email boss", done: true }], current: 0, pearls_today: 5 },
   };
   rows.kyayu_.repeats = [{ time: "09:00", text: "stretch", last: "", tz: "Asia/Singapore", tzLabel: "SGT" }, { time: "00:00", text: "pay rent", monthDay: 15, last: "" }];
+  rows.kyayu_.watch = [{ t: "Spirited Away", at: Date.now() - 9e8, done: Date.now() - 9e8, status: "done" }, { t: "The Bear", at: Date.now() - 5e8, done: Date.now() - 5e8, status: "done", kind: "tv" }, { t: "Frieren", at: Date.now() - 2e8, status: "watching", kind: "tv" }, { t: "Past Lives", at: Date.now() - 1e8, done: Date.now() - 1e8, status: "done" }];
   rows.kyayu_.books = { reading: [{ t: "The House in the Cerulean Sea", at: Date.now() - 6 * 86400e3 }], finished: [{ t: "Legends & Lattes", at: Date.now() - 20 * 86400e3, done: Date.now() - 4 * 86400e3 }, { t: "The Midnight Library", at: Date.now() - 40 * 86400e3, done: Date.now() - 25 * 86400e3 }] };
   rows.kyayu_.checkin = { total: 14, stamps: 4, cards: 1, streak: 3, last: "2000-01-01", display: "kyayu_" };
   rows.pearlpanda.gb_msg = "love this cafe so much ♡"; rows.pearlpanda.gb_signed_at = new Date(Date.now() - 86400000).toISOString();
@@ -598,8 +638,8 @@ const BOOK_COLORS = ["#E8A0A0", "#A9CDF5", "#C9B6F2", "#A8DDB5", "#FFD98A", "#FF
 const strHash = t => { let h = 0; for (const ch of String(t).toLowerCase()) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h; };
 const bookColor = t => BOOK_COLORS[strHash(t) % BOOK_COLORS.length];
 const md = at => { const d = new Date(at); return `${d.getMonth() + 1}/${d.getDate()}`; };
-const BOOKS_PER_PAGE = 8;
-let finPage = 0;
+const BOOKS_PER_PAGE = 6;   // each column shows 6 at a time, with its own ‹ previous / next › buttons
+let finPage = 0, readPage = 0;
 function shelfPatch(fn, msg) { mutateRow(row => { const b = row.books && Array.isArray(row.books.reading) ? row.books : { reading: [], finished: [] }; if (fn(b) === false) return null; return { books: b }; }, msg); }
 function addBook(title) {
   title = title.trim().replace(/^["']|["']$/g, "").slice(0, 80); if (!title) return;
@@ -654,17 +694,129 @@ function bookshelfHTML() {   // looks like the bookshelf that pops up on stream 
   const finPages = Math.max(1, Math.ceil(fin.length / BOOKS_PER_PAGE)); finPage = Math.min(finPage, finPages - 1);
   const shown = fin.slice(finPage * BOOKS_PER_PAGE, finPage * BOOKS_PER_PAGE + BOOKS_PER_PAGE);
   const mk = monthKey(Date.now()), month = b.finished.filter(x => x.done && monthKey(x.done) === mk);
-  const rows = Math.max(3, b.reading.length, shown.length), pad = n => '<div class="ln"></div>'.repeat(Math.max(0, rows - n));
+  const rPages = Math.max(1, Math.ceil(b.reading.length / BOOKS_PER_PAGE)); readPage = Math.min(readPage, rPages - 1);
+  const rShown = b.reading.map((x, i) => ({ x, i })).slice(readPage * BOOKS_PER_PAGE, readPage * BOOKS_PER_PAGE + BOOKS_PER_PAGE);
+  const pager = (id, p, n) => n > 1 ? `<div class="gbpages"><button class="soft" id="${id}Prev" ${p === 0 ? "disabled" : ""}>‹ previous</button><span>page ${p + 1} of ${n}</span><button class="soft" id="${id}Next" ${p >= n - 1 ? "disabled" : ""}>next ›</button></div>` : "";
+  const rows = Math.max(3, rShown.length, shown.length), pad = n => '<div class="ln"></div>'.repeat(Math.max(0, rows - n));
   return `<div class="card shelf cz" data-login="${esc(mine.login)}">${shelfTopBooks(mine.login)}<div class="czIn">
     <div class="czRib">♡ ${esc(mine.display || mine.login)}'s bookshelf ♡</div>
     <div class="shcols">
-      <div class="page"><h4>📖 reading now</h4>${b.reading.map((x, i) => `<div class="bkr"><i style="background:${bookColor(x.t)}"></i><div class="bt">${esc(x.t)}<small>#${i + 1} • started ${md(x.at)}</small></div><button class="soft" data-fin="${i}">finished ✓</button><button class="btn x" data-rmr="${i}" aria-label="remove">×</button></div>`).join("")}${b.reading.length ? "" : `<p class="empty">nothing yet ♡ add one below</p>`}${pad(b.reading.length + (b.reading.length ? 0 : 1))}
+      <div class="page"><h4>📖 reading now</h4>${rShown.map(({ x, i }) => `<div class="bkr"><i style="background:${bookColor(x.t)}"></i><div class="bt">${esc(x.t)}<small>#${i + 1} • started ${md(x.at)}</small></div><button class="soft" data-fin="${i}">finished ✓</button><button class="btn x" data-rmr="${i}" aria-label="remove">×</button></div>`).join("")}${b.reading.length ? "" : `<p class="empty">nothing yet ♡ add one below</p>`}${pad(rShown.length + (b.reading.length ? 0 : 1))}
+        ${pager("read", readPage, rPages)}
         ${b.reading.length < 5 ? `<form class="radd" id="bookForm"><input id="bookTitle" maxlength="80" placeholder="add a book you're reading" autocomplete="off"><button class="big">add</button></form>` : ""}</div>
       <div class="page"><h4>✨ finished${fin.length ? ` <span class="n">${fin.length}</span>` : ""}<span class="mo">${monthName()}: ${month.length} 📚</span></h4>${shown.map(({ x, i }) => `<div class="bkr"><i style="background:${bookColor(x.t)}"></i><div class="bt">${esc(x.t)}<small>finished ${md(x.done)} ✓</small></div><button class="btn x" data-rmf="${i}" aria-label="remove">×</button></div>`).join("")}${fin.length ? "" : `<p class="empty">your finished books will live here 📖</p>`}${pad(shown.length + (fin.length ? 0 : 1))}
-        ${finPages > 1 ? `<div class="gbpages"><button class="soft" id="finPrev" ${finPage === 0 ? "disabled" : ""}>‹ previous</button><span>page ${finPage + 1} of ${finPages}</span><button class="soft" id="finNext" ${finPage >= finPages - 1 ? "disabled" : ""}>next ›</button></div>` : ""}
+        ${pager("fin", finPage, finPages)}
         <form class="radd" id="doneForm"><input id="doneTitle" maxlength="80" placeholder="add a book you finished" autocomplete="off"><button class="big">add</button></form></div>
     </div>
     <div class="shfoot">same shelf as <b>!reading [title]</b> and <b>!finished</b> on stream • only you can see this</div>
+  </div><div class="czTape l"></div><div class="czTape r"></div></div>`;
+}
+/* ---------- my watchlist (same shelf as !watched / !watching / !watchlist on stream) ---------- */
+const WATCH_COLORS = [["#F4A9C4", "#F8D3DF"], ["#C9B8F0", "#E5DBFB"], ["#F6CB8C", "#FBE5C2"], ["#A9D7A1", "#D5EECD"], ["#9DD2EA", "#CFEAF6"]];
+const IC_CLAP = "data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2032%2032%22%3E%3Cpath%20d=%22M5.2%2013.6c-.3%204.6-.2%209.3.4%2013.6%207.2.5%2014.3.4%2021.2-.2.4-4.5.4-9%20.1-13.5-7.2-.3-14.4-.3-21.7.1z%22%20fill=%22%23A9CDF5%22%20stroke=%22%236B4A3A%22%20stroke-width=%221.7%22%20stroke-linejoin=%22round%22/%3E%3Cpath%20d=%22M4.6%208.4l21.6-4.1%201.1%205.4-21.5%204.2z%22%20fill=%22%23FFF8EE%22%20stroke=%22%236B4A3A%22%20stroke-width=%221.7%22%20stroke-linejoin=%22round%22/%3E%3Cpath%20d=%22M8.6%207.7l2.6%205M14.1%206.6l2.7%205M19.6%205.6l2.6%204.9%22%20stroke=%22%23F49AB7%22%20stroke-width=%222.6%22%20stroke-linecap=%22round%22/%3E%3Cpath%20d=%22M5.6%2013.7c7.1-.4%2014.2-.4%2021.3-.1%22%20fill=%22none%22%20stroke=%22%236B4A3A%22%20stroke-width=%221.5%22%20stroke-linecap=%22round%22/%3E%3Cpath%20d=%22M9.5%2019.2c3.6-.3%207.6-.2%2011.5.1M9.8%2022.9c2.8-.2%205.6-.1%208.4.1%22%20fill=%22none%22%20stroke=%22%23FFF8EE%22%20stroke-width=%221.6%22%20stroke-linecap=%22round%22%20opacity=%22.9%22/%3E%3C/svg%3E", IC_POP = "data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2032%2032%22%3E%3Ccircle%20cx=%2210%22%20cy=%2210.6%22%20r=%224.2%22%20fill=%22%23FFF3D6%22%20stroke=%22%236B4A3A%22%20stroke-width=%221.5%22/%3E%3Ccircle%20cx=%2216.4%22%20cy=%228%22%20r=%224.6%22%20fill=%22%23FFF3D6%22%20stroke=%22%236B4A3A%22%20stroke-width=%221.5%22/%3E%3Ccircle%20cx=%2222.4%22%20cy=%2210.8%22%20r=%224.1%22%20fill=%22%23FFF3D6%22%20stroke=%22%236B4A3A%22%20stroke-width=%221.5%22/%3E%3Cpath%20d=%22M6.2%2013.4c6.4-.6%2013.2-.6%2019.7%200l-2.4%2015c-5%20.5-9.9.5-14.9-.1z%22%20fill=%22%23FFF8EE%22%20stroke=%22%236B4A3A%22%20stroke-width=%221.7%22%20stroke-linejoin=%22round%22/%3E%3Cpath%20d=%22M10.6%2013.4l1.6%2015M15.9%2013.2l.2%2015.3M21.2%2013.4l-1.3%2015%22%20stroke=%22%23F07D88%22%20stroke-width=%222.6%22%20stroke-linecap=%22round%22/%3E%3Cpath%20d=%22M6.2%2013.4c6.4-.6%2013.2-.6%2019.7%200l-2.4%2015c-5%20.5-9.9.5-14.9-.1z%22%20fill=%22none%22%20stroke=%22%236B4A3A%22%20stroke-width=%221.7%22%20stroke-linejoin=%22round%22/%3E%3C/svg%3E", IC_CHECK = "data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2026%2026%22%3E%3Cpath%20d=%22M13%202.2c6-.1%2010.9%204.7%2010.8%2010.8.1%206-4.8%2010.9-10.8%2010.8C7%2023.9%202.1%2019%202.2%2013%202.1%207%207%202.1%2013%202.2z%22%20fill=%22%237DC394%22%20stroke=%22%23fff%22%20stroke-width=%222.2%22/%3E%3Cpath%20d=%22M7.6%2013.4c1.5%201.3%202.8%202.7%203.9%204.2%202.2-3.6%204.4-6.4%207.2-8.6%22%20fill=%22none%22%20stroke=%22%23fff%22%20stroke-width=%222.8%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22/%3E%3C/svg%3E";
+const normT = t => String(t || "").toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, " ").trim();
+const POSTER_CACHE = {};
+function jsonp(url, ms = 7000) {   // apple's search answers this way (works from OBS without any keys)
+  return new Promise((res, rej) => {
+    const cb = "__wjp" + Math.random().toString(36).slice(2), sc = document.createElement("script");
+    const done = () => { clearTimeout(t); delete window[cb]; sc.remove(); };
+    const t = setTimeout(() => { done(); rej(new Error("timeout")); }, ms);
+    window[cb] = d => { done(); res(d); }; sc.onerror = () => { done(); rej(new Error("failed")); };
+    sc.src = url + (url.includes("?") ? "&" : "?") + "callback=" + cb; document.head.appendChild(sc);
+  });
+}
+// finds a cover: movies from apple's store, tv shows from tvmaze, wikipedia if neither has it. no keys needed
+async function findPoster(title, year, kind) {
+  const cache = POSTER_CACHE, key = normT(title) + "|" + (year || "") + "|" + (kind || "");
+  if (cache[key] !== undefined) return cache[key];
+  const yearFirst = (list, d) => year ? list.filter(x => String(d(x) || "").startsWith(year)).concat(list) : list;
+  const movie = async () => {
+    const d = await jsonp(`https://itunes.apple.com/search?term=${encodeURIComponent(title)}&media=movie&entity=movie&limit=10&country=US`);
+    const list = yearFirst(d.results || [], x => x.releaseDate), best = list.find(x => normT(x.trackName) === normT(title)) || list[0];
+    return best && best.artworkUrl100 ? { img: best.artworkUrl100.replace(/\/\d+x\d+bb\./, "/400x600bb."), exact: normT(best.trackName) === normT(title), kind: "movie" } : null;
+  };
+  const show = async () => {
+    const d = await (await fetch(`https://api.tvmaze.com/search/shows?q=${encodeURIComponent(title)}`)).json();
+    const list = yearFirst((d || []).map(x => x.show).filter(x => x && x.image), x => x.premiered), best = list.find(x => normT(x.name) === normT(title)) || list[0];
+    return best ? { img: (best.image.original || best.image.medium).replace(/^http:/, "https:"), exact: normT(best.name) === normT(title), kind: "tv" } : null;
+  };
+  const imdb = async () => {   // imdb's search box suggestions: movies and shows, with posters
+    const q = normT(title).slice(0, 40);
+    const d = await (await fetch(`https://v3.sg.media-imdb.com/suggestion/x/${encodeURIComponent(q)}.json?includeVideos=0`)).json();
+    let list = (d.d || []).filter(x => x.i && x.i.imageUrl && /^(feature|movie|tvSeries|tvMiniSeries|TV series|TV mini-series)$/i.test(x.qid || x.q || ""));
+    if (kind === "tv") list = list.filter(x => /tv/i.test(x.qid || x.q || "")); if (kind === "movie") list = list.filter(x => !/tv/i.test(x.qid || x.q || ""));
+    if (year) list = list.filter(x => String(x.y) === year).concat(list);
+    const best = list.find(x => normT(x.l) === normT(title)) || list[0];
+    return best ? { img: best.i.imageUrl.replace(/\._V1_.*\.jpg$/, "._V1_UX400_.jpg"), exact: normT(best.l) === normT(title), kind: /tv/i.test(best.qid || best.q || "") ? "tv" : "movie" } : null;
+  };
+  const wiki = async () => {
+    const q = title + (year ? " " + year : "") + (kind === "tv" ? " TV series" : " film");
+    const d = await (await fetch(`https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrlimit=1&gsrsearch=${encodeURIComponent(q)}&prop=pageimages&piprop=thumbnail&pithumbsize=400`)).json();
+    const pg = d.query && Object.values(d.query.pages || {})[0];
+    return pg && pg.thumbnail ? { img: pg.thumbnail.source, exact: false, kind: kind || "" } : null;
+  };
+  const why = [], tryIt = (name, f) => f().catch(e => { why.push(`${name}: ${e.message || e}`); return null; });
+  const [m, sh, im] = await Promise.all([kind === "tv" ? null : tryIt("apple", movie), kind === "movie" ? null : tryIt("tvmaze", show), tryIt("imdb", imdb)]);
+  let pick = kind === "tv" ? (sh || im) : kind === "movie" ? (m || im) : (m && m.exact ? m : sh && sh.exact ? sh : im && im.exact ? im : m || im || sh);
+  if (!pick) pick = await tryIt("wikipedia", wiki);
+  const out = pick ? { img: pick.img, kind: pick.kind } : null;
+  if (out) { cache[key] = out; const keys = Object.keys(cache); if (keys.length > 300) delete cache[keys[0]]; }   // only found covers are remembered: a miss is tried again later
+  else console.log(`cover not found for "${title}"${why.length ? " (" + why.join(", ") + ")" : ""}`);
+  return out;
+}
+
+function parseWatch(text) {   // "Dune (2021)", "The Office (tv)", "Up (movie)"
+  let t = String(text || "").trim(), year = "", kind = "";
+  t = t.replace(/\s*[\(\[]\s*(tv|show|series|movie|film)\s*[\)\]]\s*$/i, (m, k) => { kind = /tv|show|series/i.test(k) ? "tv" : "movie"; return ""; });
+  t = t.replace(/\s*[\(\[]\s*((?:19|20)\d\d)\s*[\)\]]\s*$/, (m, y) => { year = y; return ""; });
+  return { t: t.slice(0, 80), year, kind };
+}
+
+const watchOrder = all => all.filter(w => w.status === "watching").concat(all.filter(w => w.status !== "watching").sort((a, b) => (b.done || b.at || 0) - (a.done || a.at || 0)));
+const WATCH_PER_PAGE = 8;   // 2 rows of 4, then ‹ previous / next ›
+let watchPageW = 0;
+const coverAsked = new Set();
+function watchPatch(fn, msg) { mutateRow(row => { const w = Array.isArray(row.watch) ? row.watch : []; if (fn(w) === false) return null; return { watch: w.slice(-200) }; }, msg); }
+function addWatchTitle(text, status) {
+  const w = parseWatch(text); if (!w.t) return;
+  watchPatch(list => {
+    if (status === "watching" && list.some(x => x.status === "watching" && normT(x.t) === normT(w.t))) { toast("already on your shelf as watching 🍿"); return false; }
+    const was = status === "done" ? list.find(x => x.status === "watching" && normT(x.t) === normT(w.t)) : null;
+    if (was) { was.status = "done"; was.done = Date.now(); return; }
+    const it = { t: w.t, at: Date.now(), status, kind: w.kind || "" }; if (status === "done") it.done = Date.now(); list.push(it);
+  }, status === "done" ? "added to your watched ✓" : "watching now 🍿");
+}
+function finishWatch(i) { watchPatch(list => { const shown = watchOrder(list), x = shown[i]; if (!x || x.status !== "watching") return false; x.status = "done"; x.done = Date.now(); }, "finished it! ✓"); }
+function removeWatch(i) { watchPatch(list => { const shown = watchOrder(list), x = shown[i]; if (!x) return false; list.splice(list.indexOf(x), 1); }, "taken off your watchlist"); }
+function lookUpCovers(items) {   // titles added here get their cover found and saved, so they show on stream too
+  items.filter(w => !w.img && !coverAsked.has(normT(w.t))).slice(0, 4).forEach(w => {
+    coverAsked.add(normT(w.t)); const pw = parseWatch(w.t);
+    findPoster(pw.t, pw.year, w.kind || pw.kind).then(f => { if (!f) return;
+      mutateRow(row => { const list = Array.isArray(row.watch) ? row.watch : []; const x = list.find(y => normT(y.t) === normT(w.t) && !y.img); if (!x) return null; x.img = f.img; if (f.kind && !x.kind) x.kind = f.kind; return { watch: list }; });
+    }).catch(() => {});
+  });
+}
+function watchHTML() {
+  const all = Array.isArray(mine.watch) ? mine.watch : [], list = watchOrder(all), pages = Math.max(1, Math.ceil(list.length / WATCH_PER_PAGE));
+  watchPageW = Math.min(watchPageW, pages - 1);
+  const shown = list.slice(watchPageW * WATCH_PER_PAGE, (watchPageW + 1) * WATCH_PER_PAGE);
+  const mk = monthKey(Date.now()), doneList = list.filter(w => w.status !== "watching"), nowList = list.filter(w => w.status === "watching"), month = doneList.filter(w => monthKey(w.done || w.at) === mk).length;
+  const tile = (w, k) => { const i = watchPageW * WATCH_PER_PAGE + k, c = WATCH_COLORS[strHash(normT(w.t)) % WATCH_COLORS.length], now = w.status === "watching";
+    return `<div class="wItem${now ? " nowing" : ""}"><div class="wPoster${w.img ? " hasCover" : ""}" style="--g:linear-gradient(170deg,${c[0]},${c[1]})">${w.img ? `<img class="cv" src="${esc(w.img)}" alt="" onerror="this.parentNode.classList.remove('hasCover');this.remove()">` : ""}<span class="wNum">${i + 1}</span>${now ? `<span class="wNowTag">watching</span>` : `<img class="wCheck" src="${IC_CHECK}" alt="✓">`}</div>
+      <div class="wName" title="${esc(w.t)}">${esc(w.t)}</div><div class="wDate">${now ? `started ${md(w.at)}` : `finished ${md(w.done || w.at)} ✓`}</div><div class="wBtns">${now ? `<button class="soft" data-wfin="${i}">finished ✓</button>` : ""}<button class="btn x" data-wrm="${i}" aria-label="remove">×</button></div></div>`; };
+  const ghosts = shown.length ? (4 - shown.length % 4) % 4 : 4;   // just enough empty spots to finish the row
+  let seed = (strHash(String(mine.login)) % 233280) || 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  const cds = Array.from({ length: 5 }, (_, i) => `<span class="disc${i >= month ? " ghost" : ""}" style="--r:${Math.round(-30 + rnd() * 60)}deg"></span>`).join("");
+  const pop = `<span class="pop"><i></i>${[[1, 22, 11], [10, 26, 12], [20, 23, 11], [6, 31, 10], [16, 32, 10]].map(([x, y, r]) => `<b style="left:${x}px;bottom:${y}px;width:${r}px;height:${r}px"></b>`).join("")}</span>`;
+  setTimeout(() => lookUpCovers(all), 500);
+  return `<div class="card watch cz"><div class="wTop l">${cds}</div><div class="wTop r"><span class="couch">${pop}</span></div><div class="czIn">
+    <div class="czRib">♡ ${esc(mine.display || mine.login)}'s watchlist ♡</div>
+    <div class="wHead"><img src="${IC_CLAP}" alt="">watched${doneList.length ? ` <span class="n">${doneList.length}</span>` : ""}${nowList.length ? `<span class="now">${nowList.length} watching now</span>` : ""}<span class="mo">${monthName()}: ${month} <img src="${IC_POP}" alt="" style="width:16px;height:16px"></span></div>
+    <div class="wGrid">${shown.map(tile).join("")}${Array.from({ length: ghosts }, () => `<div class="wItem"><div class="wGhost"><img src="${IC_POP}" alt=""></div></div>`).join("")}</div>
+    ${pages > 1 ? `<div class="gbpages"><button class="soft" id="wPrev" ${watchPageW === 0 ? "disabled" : ""}>‹ previous</button><span>page ${watchPageW + 1} of ${pages}</span><button class="soft" id="wNext" ${watchPageW >= pages - 1 ? "disabled" : ""}>next ›</button></div>` : ""}
+    <div class="wForms"><form class="radd" id="watchingForm"><input id="watchingTitle" maxlength="80" placeholder="add something you're watching" autocomplete="off"><button class="big">add</button></form>
+      <form class="radd" id="watchedForm"><input id="watchedTitle" maxlength="80" placeholder="add something you finished" autocomplete="off"><button class="big">add</button></form></div>
+    <div class="shfoot">same shelf as <b>!watching [title]</b> and <b>!watched [title]</b> on stream • covers are found by themselves • only you can see this</div>
   </div><div class="czTape l"></div><div class="czTape r"></div></div>`;
 }
 /* ---------- daily check-in (boba passport) and the guestbook ---------- */
@@ -919,7 +1071,7 @@ function editTask(i, text) { text = text.trim().slice(0, 200); if (!text) { edit
 /* ---------- drawing the page ---------- */
 function render() {   // keeps whatever you're typing (task or book boxes) when the page redraws, e.g. after you switch tabs and come back
   const keep = {}; let focusId = null, selS = 0, selE = 0;
-  for (const id of ["newTask", "bookTitle", "doneTitle"]) { const e = document.getElementById(id); if (e) keep[id] = e.value; }
+  for (const id of ["newTask", "bookTitle", "doneTitle", "watchingTitle", "watchedTitle"]) { const e = document.getElementById(id); if (e) keep[id] = e.value; }
   { const a = document.activeElement; if (a && keep.hasOwnProperty(a.id)) { focusId = a.id; selS = a.selectionStart; selE = a.selectionEnd; } }
   try { return renderInner(); } finally {
     for (const id of Object.keys(keep)) { const e = document.getElementById(id); if (e && !e.value && keep[id]) e.value = keep[id]; }
@@ -974,6 +1126,7 @@ function renderInner() {
   app.insertAdjacentHTML("beforeend", waterHTML());
   app.insertAdjacentHTML("beforeend", passportHTML());
   app.insertAdjacentHTML("beforeend", bookshelfHTML());
+  app.insertAdjacentHTML("beforeend", watchHTML());   // the watchlist, under the bookshelf
   app.querySelectorAll(".passport .slot svg").forEach(centerStamp);
   { const sh = app.querySelector(".shelf.cz"); if (sh) { const bk = mine.books && Array.isArray(mine.books.finished) ? mine.books.finished : [], mk = monthKey(Date.now()); fillShelfTop(sh, bk.filter(x => x.done && monthKey(x.done) === mk).sort((p, q) => p.done - q.done)); } }
   app.querySelectorAll("[data-w]").forEach(b => b.onclick = () => addWater(b.dataset.w));
@@ -986,9 +1139,15 @@ function renderInner() {
   app.querySelectorAll("[data-rmf]").forEach(b => b.onclick = () => removeBook("finished", +b.dataset.rmf));
   const bf = $("bookForm"); if (bf) bf.onsubmit = e => { e.preventDefault(); const t = $("bookTitle").value; $("bookTitle").value = ""; addBook(t); };
   const df = $("doneForm"); if (df) df.onsubmit = e => { e.preventDefault(); const t = $("doneTitle").value; $("doneTitle").value = ""; addFinished(t); };
+  app.querySelectorAll("[data-wfin]").forEach(b => b.onclick = () => finishWatch(+b.dataset.wfin));
+  app.querySelectorAll("[data-wrm]").forEach(b => b.onclick = () => removeWatch(+b.dataset.wrm));
+  { const f = $("watchingForm"); if (f) f.onsubmit = e => { e.preventDefault(); const t = $("watchingTitle").value; $("watchingTitle").value = ""; watchPageW = 0; addWatchTitle(t, "watching"); }; }
+  { const f = $("watchedForm"); if (f) f.onsubmit = e => { e.preventDefault(); const t = $("watchedTitle").value; $("watchedTitle").value = ""; watchPageW = 0; addWatchTitle(t, "done"); }; }
+  { const a = $("wPrev"), b = $("wNext"); if (a) a.onclick = () => { watchPageW = Math.max(0, watchPageW - 1); render(); }; if (b) b.onclick = () => { watchPageW++; render(); }; }
   const fp = $("finPrev"), fn = $("finNext");
   if (fp) fp.onclick = () => { finPage = Math.max(0, finPage - 1); render(); };
   if (fn) fn.onclick = () => { finPage++; render(); };
+  { const a = $("readPrev"), b2 = $("readNext"); if (a) a.onclick = () => { readPage = Math.max(0, readPage - 1); render(); }; if (b2) b2.onclick = () => { readPage++; render(); }; }
   const ck = $("checkin"); if (ck) ck.onclick = () => checkIn();
   $("out").onclick = () => sb.auth.signOut();
   const cd = $("clearDone"); if (cd) cd.onclick = () => clearDone();
