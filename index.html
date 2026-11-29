@@ -339,7 +339,7 @@ main{padding-bottom:110px}
   </div>
   <div class="feet"><i></i><i></i></div>
 </div>
-<div id="ver">cafe website · version 11/28 d</div>
+<div id="ver">cafe website · version 11/29 a</div>
 <div class="chatbox collapsed" id="chatbox">
   <button class="chead" id="chatBtn" aria-expanded="false"><span class="cdot" id="chatDot"></span><span>cafe chat</span> <span class="ctag">twitch chat</span><span class="carrow">▲</span></button>
   <div class="cframe" id="chatFrame">
@@ -787,6 +787,7 @@ function addWatchTitle(text, status) {
   }, status === "done" ? "added to your watched ✓" : "watching now 🍿");
 }
 function finishWatch(i) { watchPatch(list => { const shown = watchOrder(list), x = shown[i]; if (!x || x.status !== "watching") return false; x.status = "done"; x.done = Date.now(); }, "finished it! ✓"); }
+function rewatch(i) { watchPatch(list => { const shown = watchOrder(list), x = shown[i]; if (!x || x.status === "watching") return false; x.status = "watching"; x.at = Date.now(); delete x.done; }, "watching it again 🍿"); }   // e.g. a new season
 function removeWatch(i) { watchPatch(list => { const shown = watchOrder(list), x = shown[i]; if (!x) return false; list.splice(list.indexOf(x), 1); }, "taken off your watchlist"); }
 function lookUpCovers(items) {   // titles added here get their cover found and saved, so they show on stream too
   items.filter(w => !w.img && !coverAsked.has(normT(w.t))).slice(0, 4).forEach(w => {
@@ -803,7 +804,7 @@ function watchHTML() {
   const mk = monthKey(Date.now()), doneList = list.filter(w => w.status !== "watching"), nowList = list.filter(w => w.status === "watching"), month = doneList.filter(w => monthKey(w.done || w.at) === mk).length;
   const tile = (w, k) => { const i = watchPageW * WATCH_PER_PAGE + k, c = WATCH_COLORS[strHash(normT(w.t)) % WATCH_COLORS.length], now = w.status === "watching";
     return `<div class="wItem${now ? " nowing" : ""}"><div class="wPoster${w.img ? " hasCover" : ""}" style="--g:linear-gradient(170deg,${c[0]},${c[1]})">${w.img ? `<img class="cv" src="${esc(w.img)}" alt="" onerror="this.parentNode.classList.remove('hasCover');this.remove()">` : ""}<span class="wNum">${i + 1}</span>${now ? `<span class="wNowTag">watching</span>` : `<img class="wCheck" src="${IC_CHECK}" alt="✓">`}</div>
-      <div class="wName" title="${esc(w.t)}">${esc(w.t)}</div><div class="wDate">${now ? `started ${md(w.at)}` : `finished ${md(w.done || w.at)} ✓`}</div><div class="wBtns">${now ? `<button class="soft" data-wfin="${i}">finished ✓</button>` : ""}<button class="btn x" data-wrm="${i}" aria-label="remove">×</button></div></div>`; };
+      <div class="wName" title="${esc(w.t)}">${esc(w.t)}</div><div class="wDate">${now ? `started ${md(w.at)}` : `finished ${md(w.done || w.at)} ✓`}</div><div class="wBtns">${now ? `<button class="soft" data-wfin="${i}">finished ✓</button>` : `<button class="soft" data-wagain="${i}" title="watching it again (like a new season)">↺ watching</button>`}<button class="btn x" data-wrm="${i}" aria-label="remove">×</button></div></div>`; };
   const ghosts = shown.length ? (4 - shown.length % 4) % 4 : 4;   // just enough empty spots to finish the row
   let seed = (strHash(String(mine.login)) % 233280) || 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
   const cds = Array.from({ length: 5 }, (_, i) => `<span class="disc${i >= month ? " ghost" : ""}" style="--r:${Math.round(-30 + rnd() * 60)}deg"></span>`).join("");
@@ -1141,6 +1142,7 @@ function renderInner() {
   const df = $("doneForm"); if (df) df.onsubmit = e => { e.preventDefault(); const t = $("doneTitle").value; $("doneTitle").value = ""; addFinished(t); };
   app.querySelectorAll("[data-wfin]").forEach(b => b.onclick = () => finishWatch(+b.dataset.wfin));
   app.querySelectorAll("[data-wrm]").forEach(b => b.onclick = () => removeWatch(+b.dataset.wrm));
+  app.querySelectorAll("[data-wagain]").forEach(b => b.onclick = () => rewatch(+b.dataset.wagain));
   { const f = $("watchingForm"); if (f) f.onsubmit = e => { e.preventDefault(); const t = $("watchingTitle").value; $("watchingTitle").value = ""; watchPageW = 0; addWatchTitle(t, "watching"); }; }
   { const f = $("watchedForm"); if (f) f.onsubmit = e => { e.preventDefault(); const t = $("watchedTitle").value; $("watchedTitle").value = ""; watchPageW = 0; addWatchTitle(t, "done"); }; }
   { const a = $("wPrev"), b = $("wNext"); if (a) a.onclick = () => { watchPageW = Math.max(0, watchPageW - 1); render(); }; if (b) b.onclick = () => { watchPageW++; render(); }; }
