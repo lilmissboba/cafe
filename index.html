@@ -149,6 +149,38 @@ h3.sec{font:700 30px/1 Gaegu,cursive;color:var(--chalk);margin:34px 4px 12px}
 .passport .slot .badge{position:absolute;right:-7px;top:-9px;font-size:18px;line-height:1}
 .passport .pf{text-align:center;font:700 20px/1.3 Gaegu,cursive;letter-spacing:.5px;color:#7A5A45;margin:6px 0 12px}.passport .pf b{color:#E0587F;font-size:23px}
 @media (max-width:520px){.passport .slot{width:50px;height:50px}.passport .slot svg{width:40px;height:44px}.passport .pnm{font-size:26px}}
+
+/* tabs: one section at a time, so the page stays short */
+.tabs{position:sticky;top:0;z-index:60;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:10px 4px;margin:8px 0 22px;background:linear-gradient(#3E2A20 70%,rgba(62,42,32,0));-webkit-overflow-scrolling:touch}
+.tabs::-webkit-scrollbar{display:none}
+@media (min-width:561px){.tabs{flex-wrap:wrap;justify-content:center;overflow:visible}}   /* on a computer every tab is visible; on a phone they scroll sideways */
+.tabs button{flex:none;display:inline-flex;align-items:center;gap:6px;border:0;cursor:pointer;border-radius:999px;padding:9px 15px;background:#FFF8EE;color:#7A5A45;font:600 15px Fredoka,sans-serif;box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.tabs button:hover{background:#FFEFE3}
+.tabs button.on{background:#F4A9C4;color:#fff;box-shadow:0 2px 0 #D98AA8}
+.tabs button .ct{min-width:20px;height:20px;padding:0 6px;box-sizing:border-box;border-radius:999px;background:rgba(0,0,0,.08);font-size:12px;line-height:20px;text-align:center}
+.tabs button.on .ct{background:rgba(255,255,255,.3)}
+.tabHide{display:none!important}
+/* my grocery list (same as !grocery on stream) */
+.groc.cz{--fc:#FFB99A;--fd:#FFD7C4;--fe:#C9805F;--rb:#F59A72;--rbb:#DE7E57;margin-top:84px}
+.groc.cz .czIn{border-color:#FFE6DA}
+.groc .gTop{position:absolute;bottom:100%;margin-bottom:-8px;z-index:2}.groc .gTop.l{left:70px}.groc .gTop.r{right:70px}
+.groc .basket{display:block;width:86px;height:60px;background:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2080%2056%22%3E%3Cpath%20d=%22M30%2020c-4-9%202-17%206-16%203%201-1%208-2%2016%22%20fill=%22%239ED6A0%22%20stroke=%22%23fff%22%20stroke-width=%221.6%22/%3E%3Crect%20x=%2233%22%20y=%223%22%20width=%227%22%20height=%2220%22%20rx=%223.5%22%20transform=%22rotate%2814%2036%2013%29%22%20fill=%22%23F4F0E6%22%20stroke=%22%23fff%22%20stroke-width=%221.4%22/%3E%3Cellipse%20cx=%2222%22%20cy=%2220%22%20rx=%2210%22%20ry=%227%22%20fill=%22%23F2C680%22%20stroke=%22%23fff%22%20stroke-width=%221.6%22/%3E%3Cpath%20d=%22M15%2019c4-2%209-2%2014%200%22%20stroke=%22%23D9A35C%22%20stroke-width=%221.3%22%20fill=%22none%22%20stroke-linecap=%22round%22/%3E%3Cpath%20d=%22M48%2022l12-12%22%20stroke=%22%237DC394%22%20stroke-width=%223%22%20stroke-linecap=%22round%22/%3E%3Cpath%20d=%22M44%2030l10-10%205%202-11%2011z%22%20fill=%22%23F59A62%22%20stroke=%22%23fff%22%20stroke-width=%221.4%22%20stroke-linejoin=%22round%22/%3E%3Ccircle%20cx=%2258%22%20cy=%2222%22%20r=%226.5%22%20fill=%22%23F07D88%22%20stroke=%22%23fff%22%20stroke-width=%221.6%22/%3E%3Cpath%20d=%22M58%2015.5c1-2%203-3%204-3%22%20stroke=%22%237DC394%22%20stroke-width=%221.8%22%20stroke-linecap=%22round%22%20fill=%22none%22/%3E%3Cpath%20d=%22M6%2024h68l-6%2028c-.4%202-2%203-4%203H16c-2%200-3.6-1-4-3z%22%20fill=%22%23E7B98C%22%20stroke=%22%23fff%22%20stroke-width=%222%22%20stroke-linejoin=%22round%22/%3E%3Cpath%20d=%22M10%2033h60M12%2042h56M26%2025l-2%2029M40%2025v29M54%2025l2%2029%22%20stroke=%22%23C9935F%22%20stroke-width=%221.6%22%20stroke-linecap=%22round%22/%3E%3Crect%20x=%223%22%20y=%2221%22%20width=%2274%22%20height=%227%22%20rx=%223.5%22%20fill=%22%23D9A06A%22%20stroke=%22%23fff%22%20stroke-width=%221.6%22/%3E%3Cpath%20d=%22M33%2040c1.4-2.3%204.9-1.2%204.3%201.5-.4%201.8-2.6%203.2-4.3%204.2-1.7-1-3.9-2.4-4.3-4.2-.6-2.7%202.9-3.8%204.3-1.5z%22%20fill=%22%23F7A8C4%22/%3E%3C/svg%3E") center/contain no-repeat}
+.groc .gHead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 12px;font:700 25px/1.2 Gaegu,cursive;letter-spacing:1.5px;color:#D9714A}
+.groc .gHead .n{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;padding:0 6px;border-radius:999px;background:#FFE6DA;color:#C0603B;font:600 14px Fredoka,sans-serif;letter-spacing:0}
+.groc .gHead .mo{margin-left:auto;font:700 16px Gaegu,cursive;letter-spacing:.3px;color:#C0603B;background:#FFE6DA;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.groc .gList{display:grid;grid-template-columns:1fr 1fr;gap:0 26px}@media (max-width:620px){.groc .gList{grid-template-columns:1fr}}
+.groc .gRow{display:flex;align-items:center;gap:10px;min-height:44px;border-bottom:2px dashed #F6D9C9}
+.groc .gBox{flex:none;width:24px;height:24px;border-radius:7px;border:2.5px solid #F3B49A;background:#fff;box-sizing:border-box;position:relative;cursor:pointer;padding:0}
+.groc .gRow.got .gBox{background:#7DC394;border-color:#7DC394}
+.groc .gRow.got .gBox::after{content:"";position:absolute;left:6px;top:2px;width:6px;height:11px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(42deg)}
+.groc .gRow .num{flex:none;font:600 13px Fredoka,sans-serif;color:#C0603B;min-width:18px}
+.groc .gRow .tx{flex:1;min-width:0;font:600 16px/1.2 Fredoka,sans-serif;color:#3E2A1F;overflow-wrap:anywhere}
+.groc .gRow.got .tx{color:#A8988A;text-decoration:line-through;text-decoration-color:#E58A6A;text-decoration-thickness:2px}
+.groc .gRow .x{background:none;border:0;color:#E5B9A6;font-size:19px;cursor:pointer;padding:0 4px}
+.groc .gEmpty{grid-column:1/-1;text-align:center;font:700 19px Gaegu,cursive;color:#8C7A6A;padding:14px 0}
+.groc .gAdd{display:flex;gap:10px;margin-top:18px}.groc .gAdd input{flex:1;min-width:0;border-color:#F6CDB9}.groc .gAdd .big{background:#F59A72;box-shadow:0 3px 0 #DE7E57}
+.groc .gBtns{display:flex;justify-content:center;margin-top:12px}.groc .gBtns .soft{background:#FFE6DA;color:#C0603B}
+.groc .shfoot b{color:#C0603B}.groc .shfoot{text-align:center}
 /* my watchlist (same as !watchlist on stream): mint card, covers, watching first */
 .watch.cz{--fc:#A8DDB5;--fd:#CDEFD7;--fe:#6FA885;--rb:#78C08F;--rbb:#5FA877;margin-top:96px}
 .watch.cz .czIn{border-color:#DDF3E3;background-image:linear-gradient(rgba(150,205,165,.2) 1px,transparent 1px),linear-gradient(90deg,rgba(150,205,165,.2) 1px,transparent 1px)}
@@ -243,6 +275,7 @@ h3.sec{font:700 30px/1 Gaegu,cursive;color:var(--chalk);margin:34px 4px 12px}
 .gbpages .soft{background:#FDE3EB;color:var(--pink)}.gbpages .soft:hover{background:#FBD3DF}.gbpages .soft[disabled]{opacity:.4;cursor:default}
 .gbe{display:flex;gap:8px;align-items:flex-start}.gbe b{font:600 17px Fredoka,sans-serif}.gbe small{display:block;color:var(--soft);font-size:14px;margin-top:2px;overflow-wrap:anywhere}
 /* cafe chat: a chalkboard bar in the corner; the little dot turns red when someone talks while it's closed */
+.chatbox .cm{position:relative}.chatbox .cdel{position:absolute;right:2px;top:2px;background:none;border:0;color:rgba(251,239,221,.45);font-size:16px;cursor:pointer;display:none}.chatbox .cm:hover .cdel{display:block}
 .chatbox{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:8;width:min(360px,calc(100vw - 32px));background:#2E3B33;border:6px solid #5A3826;border-radius:18px;box-shadow:0 6px 0 rgba(0,0,0,.3),0 12px 18px rgba(0,0,0,.3)}
 .chatbox .chead{width:100%;display:flex;align-items:center;gap:9px;border:0;background:none;color:#FBEFDD;font:700 22px/1 Gaegu,cursive;padding:9px 12px;cursor:pointer}
 .chatbox .cdot{width:12px;height:12px;border-radius:50%;flex:none;background:#8E9A90;box-shadow:0 0 0 3px rgba(251,239,221,.12);transition:background .3s}
@@ -324,12 +357,15 @@ main{padding-bottom:110px}
     </div>
   </div>
   <div id="demoNote"></div>
+  <nav class="tabs" id="tabs" hidden></nav>
   <div id="app"><div class="note"><h2>opening the cafe…</h2><p>one moment ♡</p></div></div>
   <div id="guestbook"></div>
+  <section id="people">
   <h3 class="sec" id="webTitle" hidden>on the website right now</h3>
   <div class="others" id="webNow"></div>
   <h3 class="sec" id="othersTitle" hidden>in the cafe</h3>
   <div class="others" id="others"></div>
+  </section>
 </main>
 <div class="radio collapsed" id="radio">
   <span class="ant"></span><span class="handle"></span>
@@ -339,13 +375,13 @@ main{padding-bottom:110px}
   </div>
   <div class="feet"><i></i><i></i></div>
 </div>
-<div id="ver">cafe website · version 11/29 a</div>
+<div id="ver">cafe website · version 11/29 f</div>
 <div class="chatbox collapsed" id="chatbox">
-  <button class="chead" id="chatBtn" aria-expanded="false"><span class="cdot" id="chatDot"></span><span>cafe chat</span> <span class="ctag">twitch chat</span><span class="carrow">▲</span></button>
+  <button class="chead" id="chatBtn" aria-expanded="false"><span class="cdot" id="chatDot"></span><span>cafe chat</span> <span class="ctag">website chat</span><span class="carrow">▲</span></button>
   <div class="cframe" id="chatFrame">
     <div class="clist" id="chatList"></div>
     <div class="cnote" id="chatNote"></div>
-    <form class="cform" id="chatForm" hidden><input id="chatInput" maxlength="450" placeholder="say something cozy…" autocomplete="off"><button class="big">send</button></form>
+    <form class="cform" id="chatForm" hidden><input id="chatInput" maxlength="300" placeholder="say something cozy…" autocomplete="off"><button class="big">send</button></form>
   </div>
 </div>
 <div class="toast" id="toast"></div>
@@ -494,6 +530,7 @@ function demoClient() {
     pearlpanda: { login: "pearlpanda", twitch_id: "3", display: "pearlpanda", tasks: [{ text: "read 20 pages", done: false }, { text: "email boss", done: true }], current: 0, pearls_today: 5 },
   };
   rows.kyayu_.repeats = [{ time: "09:00", text: "stretch", last: "", tz: "Asia/Singapore", tzLabel: "SGT" }, { time: "00:00", text: "pay rent", monthDay: 15, last: "" }];
+  rows.kyayu_.groceries = [{ text: "eggs", got: false }, { text: "oat milk", got: true }, { text: "strawberries", got: false }, { text: "bread", got: false }, { text: "ashe's dog food", got: false }];
   rows.kyayu_.watch = [{ t: "Spirited Away", at: Date.now() - 9e8, done: Date.now() - 9e8, status: "done" }, { t: "The Bear", at: Date.now() - 5e8, done: Date.now() - 5e8, status: "done", kind: "tv" }, { t: "Frieren", at: Date.now() - 2e8, status: "watching", kind: "tv" }, { t: "Past Lives", at: Date.now() - 1e8, done: Date.now() - 1e8, status: "done" }];
   rows.kyayu_.books = { reading: [{ t: "The House in the Cerulean Sea", at: Date.now() - 6 * 86400e3 }], finished: [{ t: "Legends & Lattes", at: Date.now() - 20 * 86400e3, done: Date.now() - 4 * 86400e3 }, { t: "The Midnight Library", at: Date.now() - 40 * 86400e3, done: Date.now() - 25 * 86400e3 }] };
   rows.kyayu_.checkin = { total: 14, stamps: 4, cards: 1, streak: 3, last: "2000-01-01", display: "kyayu_" };
@@ -820,6 +857,45 @@ function watchHTML() {
     <div class="shfoot">same shelf as <b>!watching [title]</b> and <b>!watched [title]</b> on stream • covers are found by themselves • only you can see this</div>
   </div><div class="czTape l"></div><div class="czTape r"></div></div>`;
 }
+/* ---------- tabs: one section at a time ---------- */
+const TABS = [["tasks", "📝", "my tasks"], ["water", "💧", "water"], ["passport", "🧋", "passport"], ["books", "📚", "books"], ["watch", "🎬", "watchlist"], ["groc", "🛒", "groceries"], ["gb", "📖", "guestbook"], ["cafe", "☕", "who's here"]];
+let curTab = (() => { try { return localStorage.getItem("cafeTab") || "tasks"; } catch (e) { return "tasks"; } })();
+function tabOf(el) {
+  const c = el.classList;
+  if (el.id === "guestbook") return "gb";
+  if (["webTitle", "webNow", "othersTitle", "others"].includes(el.id)) return "cafe";
+  if (c.contains("water")) return "water"; if (c.contains("passport")) return "passport"; if (c.contains("shelf")) return "books";
+  if (c.contains("watch")) return "watch"; if (c.contains("groc")) return "groc";
+  return "tasks";
+}
+function applyTabs() {
+  const nav = $("tabs"), app = $("app"); if (!nav || !app) return;
+  const els = [...app.children, $("guestbook"), $("webTitle"), $("webNow"), $("othersTitle"), $("others")].filter(Boolean);
+  nav.hidden = true; els.forEach(e => e.classList.remove("tabHide")); return;   // (tabs are off: everything is on one page, laid out side by side on a computer)
+  if (!TABS.some(t => t[0] === curTab)) curTab = "tasks";
+  const left = (mine.tasks || []).filter(t => !t.done).length, gl = (Array.isArray(mine.groceries) ? mine.groceries : []).filter(x => !x.got).length;
+  const ct = { tasks: left, groc: gl };
+  nav.hidden = false;
+  nav.innerHTML = TABS.map(([k, ic, name]) => `<button class="${k === curTab ? "on" : ""}" data-tab="${k}">${ic} ${name}${ct[k] ? `<span class="ct">${ct[k]}</span>` : ""}</button>`).join("");
+  nav.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { curTab = b.dataset.tab; try { localStorage.setItem("cafeTab", curTab); } catch (e) {} applyTabs(); const top = nav.getBoundingClientRect().top + scrollY - 6; if (scrollY > top) scrollTo({ top, behavior: "smooth" }); });
+  els.forEach(e => e.classList.toggle("tabHide", tabOf(e) !== curTab));
+  const on = nav.querySelector(".on"); if (on && on.scrollIntoView) on.scrollIntoView({ block: "nearest", inline: "nearest" });
+}
+/* ---------- my grocery list (same list as !grocery / !bought on stream) ---------- */
+const IC_CART = "data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%20-1%2024%2024%22%20width=%2215%22%20height=%2215%22%3E%3Cpath%20d=%22M1.8%204.2h2.4l2.2%2011.2h11.4%22%20fill=%22none%22%20stroke=%22%23FFF3F7%22%20stroke-width=%223.4%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22/%3E%3Cpath%20d=%22M1.8%204.2h2.4l2.2%2011.2h11.4%22%20fill=%22none%22%20stroke=%22%23C9A6E8%22%20stroke-width=%221.7%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22/%3E%3Cpath%20d=%22M5.1%206.6h15.3l-1.7%206.6H6.4z%22%20fill=%22%23F7A8C4%22%20stroke=%22%23FFF3F7%22%20stroke-width=%221.4%22%20stroke-linejoin=%22round%22/%3E%3Cpath%20d=%22M12.5%208.4c.7-1%202.4-.6%202.1.8-.2.9-1.3%201.6-2.1%202.1-.8-.5-1.9-1.2-2.1-2.1-.3-1.4%201.4-1.8%202.1-.8z%22%20fill=%22%23FFF3F7%22/%3E%3Ccircle%20cx=%228.4%22%20cy=%2219%22%20r=%221.9%22%20fill=%22%239ED6C0%22%20stroke=%22%23FFF3F7%22%20stroke-width=%221.1%22/%3E%3Ccircle%20cx=%2216.4%22%20cy=%2219%22%20r=%221.9%22%20fill=%22%239ED6C0%22%20stroke=%22%23FFF3F7%22%20stroke-width=%221.1%22/%3E%3C/svg%3E";
+function grocPatch(fn, msg) { mutateRow(row => { const g = Array.isArray(row.groceries) ? row.groceries : []; if (fn(g) === false) return null; return { groceries: g.slice(0, 40) }; }, msg); }
+function groceriesHTML() {
+  const g = Array.isArray(mine.groceries) ? mine.groceries : [], left = g.filter(x => !x.got).length;
+  const row = (x, i) => `<div class="gRow${x.got ? " got" : ""}"><button class="gBox" data-gtick="${i}" aria-label="${x.got ? "not bought" : "bought"}"></button><span class="num">${i + 1}</span><span class="tx">${esc(x.text)}</span><button class="x" data-grm="${i}" aria-label="remove">×</button></div>`;
+  return `<div class="card groc cz"><div class="gTop l"><span class="basket"></span></div><div class="gTop r"><img src="${IC_CART}" alt="" style="width:52px;height:52px"></div><div class="czIn">
+    <div class="czRib">♡ ${esc(mine.display || mine.login)}'s grocery list ♡</div>
+    <div class="gHead"><img src="${IC_CART}" alt="" style="width:28px;height:28px">to buy${left ? ` <span class="n">${left}</span>` : ""}<span class="mo">${g.length - left} in the basket ✓</span></div>
+    <div class="gList">${g.length ? g.map(row).join("") : `<p class="gEmpty">your list is empty ♡ add things below</p>`}</div>
+    <form class="radd gAdd" id="grocForm"><input id="grocText" maxlength="200" placeholder="add things (eggs; milk; bread)" autocomplete="off"><button class="big">add</button></form>
+    ${g.some(x => x.got) ? `<div class="gBtns"><button class="soft" id="grocClear">clear ticked ✓</button></div>` : ""}
+    <div class="shfoot">same list as <b>!grocery [item]</b> and <b>!bought 2</b> on stream • tap a box when you've bought it</div>
+  </div><div class="czTape l"></div><div class="czTape r"></div></div>`;
+}
 /* ---------- daily check-in (boba passport) and the guestbook ---------- */
 let hasPearlsDay = true;   // the database has the pearls_day column (checked when the page opens)
 const PD = () => hasPearlsDay ? ",pearls_day" : "";
@@ -1004,6 +1080,12 @@ function waterHTML() {
 const GB_PER_PAGE = 10;
 let gbPage = 0;
 async function renderGuestbook() {
+  const old = $("gbNote"), typed = old ? old.value : null, hadFocus = old && document.activeElement === old;
+  try { return await renderGuestbookInner(); } finally {
+    const n = $("gbNote"); if (n && typed !== null && typed !== n.value && (hadFocus || typed)) { n.value = typed; if (hadFocus) { n.focus(); n.setSelectionRange(typed.length, typed.length); } }
+  }
+}
+async function renderGuestbookInner() {
   const { data } = await sb.from("cafe_lists").select("login,display,gb_msg,gb_signed_at").not("gb_signed_at", "is", null).order("gb_signed_at", { ascending: false }).limit(500);
   const list = (data || []).filter(r => r.gb_signed_at).sort((a, b) => b.gb_signed_at.localeCompare(a.gb_signed_at));
   const signed = mine && mine.gb_signed_at;
@@ -1072,10 +1154,12 @@ function editTask(i, text) { text = text.trim().slice(0, 200); if (!text) { edit
 /* ---------- drawing the page ---------- */
 function render() {   // keeps whatever you're typing (task or book boxes) when the page redraws, e.g. after you switch tabs and come back
   const keep = {}; let focusId = null, selS = 0, selE = 0;
-  for (const id of ["newTask", "bookTitle", "doneTitle", "watchingTitle", "watchedTitle"]) { const e = document.getElementById(id); if (e) keep[id] = e.value; }
+  const changed = {};
+  for (const e of document.querySelectorAll("#app input[id], #app textarea[id]")) { if (!["checkbox", "radio", "button", "submit"].includes(e.type)) { keep[e.id] = e.value; changed[e.id] = e.value !== e.defaultValue; } }   // every box you can type in (and whether you typed in it)
   { const a = document.activeElement; if (a && keep.hasOwnProperty(a.id)) { focusId = a.id; selS = a.selectionStart; selE = a.selectionEnd; } }
   try { return renderInner(); } finally {
-    for (const id of Object.keys(keep)) { const e = document.getElementById(id); if (e && !e.value && keep[id]) e.value = keep[id]; }
+    applyTabs();
+    for (const id of Object.keys(keep)) { const e = document.getElementById(id); if (e && keep[id] && (!e.value || (changed[id] && e.value === e.defaultValue))) e.value = keep[id]; }   // (boxes that start with something in them, like your water goal, keep what you typed too)
     if (focusId) { const e = document.getElementById(focusId); if (e) { e.focus(); try { e.setSelectionRange(selS, selE); } catch (er) {} } }
     try { for (const id of Object.keys(keep)) sessionStorage.setItem("draft_" + id, keep[id] || ""); } catch (er) {}
   }
@@ -1128,6 +1212,7 @@ function renderInner() {
   app.insertAdjacentHTML("beforeend", passportHTML());
   app.insertAdjacentHTML("beforeend", bookshelfHTML());
   app.insertAdjacentHTML("beforeend", watchHTML());   // the watchlist, under the bookshelf
+  app.insertAdjacentHTML("beforeend", groceriesHTML());   // the grocery list
   app.querySelectorAll(".passport .slot svg").forEach(centerStamp);
   { const sh = app.querySelector(".shelf.cz"); if (sh) { const bk = mine.books && Array.isArray(mine.books.finished) ? mine.books.finished : [], mk = monthKey(Date.now()); fillShelfTop(sh, bk.filter(x => x.done && monthKey(x.done) === mk).sort((p, q) => p.done - q.done)); } }
   app.querySelectorAll("[data-w]").forEach(b => b.onclick = () => addWater(b.dataset.w));
@@ -1143,6 +1228,11 @@ function renderInner() {
   app.querySelectorAll("[data-wfin]").forEach(b => b.onclick = () => finishWatch(+b.dataset.wfin));
   app.querySelectorAll("[data-wrm]").forEach(b => b.onclick = () => removeWatch(+b.dataset.wrm));
   app.querySelectorAll("[data-wagain]").forEach(b => b.onclick = () => rewatch(+b.dataset.wagain));
+  app.querySelectorAll("[data-gtick]").forEach(b => b.onclick = () => { const i = +b.dataset.gtick; grocPatch(g => { if (!g[i]) return false; g[i].got = !g[i].got; }, null); });
+  app.querySelectorAll("[data-grm]").forEach(b => b.onclick = () => { const i = +b.dataset.grm; grocPatch(g => { if (!g[i]) return false; g.splice(i, 1); }, "taken off your list"); });
+  { const f = $("grocForm"); if (f) f.onsubmit = e => { e.preventDefault(); const items = $("grocText").value.split(/\s*[;|,]\s*/).map(x => x.trim()).filter(Boolean).slice(0, 15); $("grocText").value = ""; if (!items.length) return;
+      grocPatch(g => { const room = 40 - g.length; if (room <= 0) { toast("your list is full (40 max)"); return false; } items.slice(0, room).forEach(t => g.push({ text: t.slice(0, 80), got: false })); }, items.length > 1 ? `added ${items.length} things 🛒` : "added 🛒"); }; }
+  { const c = $("grocClear"); if (c) c.onclick = () => grocPatch(g => { const keep = g.filter(x => !x.got); g.length = 0; keep.forEach(x => g.push(x)); }, "cleared what you bought ✓"); }
   { const f = $("watchingForm"); if (f) f.onsubmit = e => { e.preventDefault(); const t = $("watchingTitle").value; $("watchingTitle").value = ""; watchPageW = 0; addWatchTitle(t, "watching"); }; }
   { const f = $("watchedForm"); if (f) f.onsubmit = e => { e.preventDefault(); const t = $("watchedTitle").value; $("watchedTitle").value = ""; watchPageW = 0; addWatchTitle(t, "done"); }; }
   { const a = $("wPrev"), b = $("wNext"); if (a) a.onclick = () => { watchPageW = Math.max(0, watchPageW - 1); render(); }; if (b) b.onclick = () => { watchPageW++; render(); }; }
@@ -1343,7 +1433,7 @@ window.cafeAudio = () => (cafeCtx = cafeCtx || new (window.AudioContext || windo
   fill(); draw(); setInterval(draw, 500);
 })();
 
-/* ---------- cafe chat: your twitch chat in your cafe's chalkboard style (reading needs no login; sending uses your twitch login) ---------- */
+/* ---------- cafe chat: a chat that lives on the website only (not twitch): anyone can read it, log in to talk. kept for 7 days ---------- */
 (() => {
   const box = $("chatbox"), btn = $("chatBtn"), list = $("chatList"), form = $("chatForm"), input = $("chatInput"), note = $("chatNote"), dot = $("chatDot");
   let unread = 0;
@@ -1368,7 +1458,7 @@ window.cafeAudio = () => (cafeCtx = cafeCtx || new (window.AudioContext || windo
   let saved = []; try { saved = JSON.parse(localStorage.getItem(SAVE_KEY) || "[]"); } catch (e) {}
   const persist = () => { try { localStorage.setItem(SAVE_KEY, JSON.stringify(saved.slice(-MAX))); } catch (e) {} };
   function addMsg(msg) {
-    const { id, login, name, color, text, emotes, uid } = msg;
+    const { id, login, name, color, text, emotes, uid } = msg;   // (msg.dbId = its number in the website chat)
     if (!text || (HIDE_COMMANDS && /^\s*!/.test(text))) return;
     if (id) { if (seen.has(id)) return; seen.add(id); }   // never show the same message twice
     if (!msg.restored) { saved.push({ id, login, name, color, text, emotes, uid, at: msg.at || Date.now() }); saved.sort((a, b) => a.at - b.at); if (saved.length > MAX) saved = saved.slice(-MAX); persist(); }
@@ -1376,7 +1466,8 @@ window.cafeAudio = () => (cafeCtx = cafeCtx || new (window.AudioContext || windo
     const el = document.createElement("div");
     el.className = "cm" + (login === HOST ? " host" : login === BOT ? " bot" : "");
     el.dataset.id = id || ""; el.dataset.user = uid || login; el.dataset.at = msg.at || Date.now();
-    el.innerHTML = `<span class="cn" style="color:${login === HOST ? "#F7B6C8" : login === BOT ? "#D6C2F2" : nameColor(color, login)}">${esc(name)}</span><div class="cb">${withEmotes(text, emotes)}</div>`;
+    el.innerHTML = `<span class="cn" style="color:${login === HOST ? "#F7B6C8" : login === BOT ? "#D6C2F2" : nameColor(color, login)}">${esc(name)}</span><div class="cb">${withEmotes(text, emotes)}</div>${msg.dbId && myLogin === HOST ? `<button class="cdel" title="remove this message">×</button>` : ""}`;
+    const del = el.querySelector(".cdel"); if (del) del.onclick = async () => { const { error } = await sb.rpc("delete_cafe_chat", { p_id: msg.dbId }); if (!error) { el.remove(); saved = saved.filter(x => x.id !== id); persist(); } };
     const at = +el.dataset.at, after = [...list.children].find(c => +c.dataset.at > at);   // keep everything in time order
     if (after) list.insertBefore(el, after); else list.appendChild(el);
     while (list.children.length > MAX) list.firstElementChild.remove();
@@ -1395,49 +1486,38 @@ window.cafeAudio = () => (cafeCtx = cafeCtx || new (window.AudioContext || windo
     else if (cmd === "CLEARMSG") { const mid = tags["target-msg-id"] || "", el = list.querySelector(`.cm[data-id="${CSS.escape(mid)}"]`); if (el) el.remove(); saved = saved.filter(x => x.id !== mid); persist(); }
     else if (cmd === "CLEARCHAT") { const tu = tags["target-user-id"]; if (tu) { list.querySelectorAll(`.cm[data-user="${CSS.escape(tu)}"]`).forEach(e => e.remove()); saved = saved.filter(x => x.uid !== tu); } else { list.innerHTML = ""; saved = []; } persist(); }
   }
-  async function loadHistory() {   // what was said while you were away (twitch itself doesn't keep chat history, so this uses a free recent-messages service)
-    if (DEMO) return;
+  let lastId = 0, polling = null;
+  async function pull() {   // new messages since the last look
+    if (DEMO || !sb) return;
     try {
-      const ctl = new AbortController(); setTimeout(() => ctl.abort(), 5000);
-      const r = await fetch(`https://recent-messages.robotty.de/api/v2/recent-messages/${HOST}?limit=${MAX}`, { signal: ctl.signal });
-      if (!r.ok) return; const j = await r.json();
-      (j.messages || []).forEach(line => { try { onLine(line); } catch (e) {} });
+      let q = sb.from("cafe_chat").select("id,login,display,color,msg,created_at").order("id", { ascending: false }).limit(MAX);
+      if (lastId) q = sb.from("cafe_chat").select("id,login,display,color,msg,created_at").gt("id", lastId).order("id", { ascending: false }).limit(MAX);
+      const { data, error } = await q; if (error || !data) return;
+      data.slice().reverse().forEach(r => { lastId = Math.max(lastId, r.id); addMsg({ id: "w" + r.id, login: r.login, name: r.display || r.login, color: r.color, text: r.msg, at: Date.parse(r.created_at) || Date.now(), dbId: r.id }); });
     } catch (e) {}
   }
-  function connectReader() {   // read-only, no login needed
+  function connectReader() {   // the website chat: everyone on the website sees the same messages
     if (DEMO) return demoChat();
-    reader = new WebSocket("wss://irc-ws.chat.twitch.tv:443");
-    reader.onopen = () => { reader.send("CAP REQ :twitch.tv/tags twitch.tv/commands"); reader.send("PASS SCHMOOPIIE"); reader.send("NICK justinfan" + Math.floor(10000 + Math.random() * 80000)); reader.send("JOIN #" + HOST); };
-    reader.onmessage = e => e.data.split("\r\n").filter(Boolean).forEach(onLine);
-    reader.onclose = () => setTimeout(connectReader, 4000);
+    pull(); clearInterval(polling); polling = setInterval(() => { if (!document.hidden) pull(); }, 3500);
   }
-  async function connectSender() {   // sending uses your twitch login (twitch asks to allow chatting when you log in)
-    if (DEMO) { sendReady = !!me; myLogin = me ? (me.name || "kyayu_") : ""; return showForm(); }
-    if (!sb) return showForm();
-    const { data } = await sb.auth.getSession(); const s = data && data.session, tok = s && s.provider_token;
-    myLogin = s ? String(s.user.user_metadata.nickname || s.user.user_metadata.name || "").toLowerCase() : "";
-    if (!s || !tok || !myLogin) { sendReady = false; return showForm(); }
-    if (sender) try { sender.onclose = null; sender.close(); } catch (e) {}
-    sender = new WebSocket("wss://irc-ws.chat.twitch.tv:443");
-    sender.onopen = () => { sender.send("PASS oauth:" + tok); sender.send("NICK " + myLogin); sender.send("JOIN #" + HOST); };
-    sender.onmessage = e => e.data.split("\r\n").filter(Boolean).forEach(l => {
-      if (l.startsWith("PING")) sender.send("PONG :tmi.twitch.tv");
-      else if (/ 001 /.test(l)) { sendReady = true; showForm(); }
-      else if (/Login authentication failed|Improperly formatted auth/.test(l)) { sendReady = false; showForm(true); }
-    });
-    sender.onclose = () => { if (sendReady) { sendReady = false; showForm(); setTimeout(connectSender, 4000); } };
+  async function connectSender() {   // talking needs you to be logged in on the website (no twitch chat connection)
+    myLogin = me ? String(me.login || me.name || "").toLowerCase() : "";
+    if (DEMO) myLogin = me ? (me.name || "kyayu_") : "";
+    sendReady = !!me; showForm();
   }
   function showForm(expired) {
     form.hidden = !sendReady;
-    note.innerHTML = sendReady ? "" : !me ? `<button class="soft" id="chatLogin">log in with twitch to chat</button>` :
-      `<button class="soft" id="chatLogin">${expired ? "log in again to keep chatting" : "allow chatting from the website"}</button>`;
+    note.innerHTML = sendReady ? "" : `<button class="soft" id="chatLogin">log in to chat ♡</button>`;
     const l = $("chatLogin"); if (l) l.onclick = () => DEMO ? sb.auth.signInWithOAuth({}) : twitchLogin();
   }
-  form.onsubmit = e => {
-    e.preventDefault(); const t = input.value.trim().slice(0, 450); if (!t || !sendReady) return;
-    if (DEMO) addMsg({ id: "d" + Date.now(), login: myLogin, name: myLogin, color: "#FF69B4", text: t });
-    else sender.send(`PRIVMSG #${HOST} :${t}`);   // shows up in the list when twitch sends it back
-    input.value = "";
+  form.onsubmit = async e => {
+    e.preventDefault(); const t = input.value.trim().slice(0, 300); if (!t || !sendReady) return;
+    if (DEMO) { addMsg({ id: "d" + Date.now(), login: myLogin, name: myLogin, color: "#FF69B4", text: t }); input.value = ""; return; }
+    input.disabled = true;
+    const { error } = await sb.rpc("post_cafe_chat", { p_msg: t });
+    input.disabled = false;
+    if (error) { toast(/slow|wait/i.test(error.message || "") ? "slow down a little ♡" : /cafe_chat|function/i.test(error.message || "") ? "the chat isn't set up yet (run the chat SQL in supabase)" : "couldn't send, try again"); input.focus(); return; }
+    input.value = ""; input.focus(); pull();
   };
   function demoChat() {
     const lines = [["kyayu_", "#FF69B4", "good morning cafe ♡"], ["pearlpanda", "#1E90FF", "hii! working on my essay today"], ["mochimallow", "#9ACD32", "same, let's go 💪"], [BOT, "#8A2BE2", "@mochimallow focusing on task 2."], [HOST, "#C85A78", "so proud of you all ♡ see you on stream tonight!"]];
@@ -1448,9 +1528,7 @@ window.cafeAudio = () => (cafeCtx = cafeCtx || new (window.AudioContext || windo
   let started = false, loaded = false;
   const start = () => {
     if (started) return; started = true;
-    connectReader(); connectSender();                                      // live chat first, always
-    saved.forEach(m => addMsg(Object.assign({}, m, { restored: true })));   // the chat you saw last time
-    loadHistory();                                                         // plus anything said while you were gone (fills in by time)
+    connectSender(); connectReader();                                      // the website chat (pulls the last messages, then new ones every few seconds)
     setTimeout(() => loaded = true, 4000);                                 // older messages that arrive at first don't count as new
   };
   const toggle = open => { box.classList.toggle("collapsed", !open); btn.setAttribute("aria-expanded", open); if (open) { start(); setUnread(0); list.scrollTop = list.scrollHeight; showForm(); } };
@@ -1497,14 +1575,16 @@ window.duckRadio = secs => {
   await boot();
   setInterval(() => { if (me && mine) addDueRepeats(); }, 60000);
   setInterval(hereNow, 45000); document.addEventListener("visibilitychange", hereNow); window.addEventListener("focus", hereNow);   // repeating tasks pop on at their time while the page is open
-  setInterval(async () => { if (me && editing < 0 && document.activeElement !== $("newTask") && !(document.activeElement && document.activeElement.closest && document.activeElement.closest("#repForm"))) { mine = await loadMine(); render(); } renderOthers(); }, 10000);   // picks up changes made in the cafe
+  const typing = () => { const a = document.activeElement; return !!a && a.id !== "chatInput" && (a.tagName === "INPUT" || a.tagName === "TEXTAREA" || a.tagName === "SELECT") && !["checkbox", "radio", "button", "submit"].includes(a.type); };
+  setInterval(async () => { if (me && editing < 0 && !typing()) { mine = await loadMine(); if (!typing()) render(); } renderOthers(); }, 10000);   // picks up changes made in the cafe (but never while you're typing)   // picks up changes made in the cafe
 })();
 </script>
 <script>
 // drafts in the add boxes survive a refresh of the same tab, and are cleared once added
-document.addEventListener("input", e => { const id = e.target && e.target.id; if (["newTask", "bookTitle", "doneTitle"].includes(id)) try { sessionStorage.setItem("draft_" + id, e.target.value); } catch (er) {} });
+const DRAFT_BOXES = ["newTask", "bookTitle", "doneTitle", "watchingTitle", "watchedTitle", "grocText", "repText", "gbNote"];
+document.addEventListener("input", e => { const id = e.target && e.target.id; if (DRAFT_BOXES.includes(id)) try { sessionStorage.setItem("draft_" + id, e.target.value); } catch (er) {} });
 document.addEventListener("submit", e => { const i = e.target && e.target.querySelector("input"); if (i) setTimeout(() => { try { sessionStorage.setItem("draft_" + i.id, i.value || ""); } catch (er) {} }, 50); }, true);
-new MutationObserver(() => { for (const id of ["newTask", "bookTitle", "doneTitle"]) { const e = document.getElementById(id); if (e && !e.value && !e.__restored) { e.__restored = true; try { const d = sessionStorage.getItem("draft_" + id); if (d) e.value = d; } catch (er) {} } } }).observe(document.body, { childList: true, subtree: true });
+new MutationObserver(() => { for (const id of DRAFT_BOXES) { const e = document.getElementById(id); if (e && !e.value && !e.__restored) { e.__restored = true; try { const d = sessionStorage.getItem("draft_" + id); if (d) e.value = d; } catch (er) {} } } }).observe(document.body, { childList: true, subtree: true });
 </script>
 </body>
 </html>
