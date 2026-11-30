@@ -78,8 +78,12 @@ li .btn.f{background:none;opacity:.45;padding:4px 6px}li .btn.f:hover{opacity:1}
 .fchip{font:600 13px Fredoka,sans-serif;border:0;border-radius:999px;padding:5px 11px;background:#F6EDE4;color:#7A5A48;cursor:pointer}
 .fchip.on{background:var(--pink);color:#fff}.fchip b{font-weight:700;opacity:.7;margin-left:2px}
 .mf{font-size:.85em;opacity:.65;border:1px solid currentColor;border-radius:999px;padding:0 5px;margin-left:2px}
-@media (max-width:560px){   /* phones: the task text keeps the whole line; tags and buttons drop to a second line under it */
-  li{flex-wrap:wrap;row-gap:6px}li .tx{flex:1 1 calc(100% - 76px)}li .tx + *{margin-left:66px}}
+@media (max-width:560px){   /* phones: the task text keeps the whole line; its tags and buttons sit neatly on the line(s) under it, lined up with the text */
+  .ticket li{position:relative;flex-wrap:wrap;row-gap:6px;column-gap:6px;padding:8px 6px 8px 74px}
+  .ticket li > .no{position:absolute;left:6px;top:12px}
+  .ticket li > .chk{position:absolute;left:36px;top:8px}
+  .ticket li .tx{flex:1 1 100%;min-width:0}
+  .ticket li .btn{padding:5px 9px;font-size:13px}}
 li .btn{flex:none;border:0;border-radius:10px;padding:7px 10px;font:600 14px Fredoka,sans-serif;cursor:pointer;background:#F3E6D8;color:var(--ink)}
 li .btn.f{background:var(--blush);color:var(--pink)}
 li.urgent .tx{background:#FFE0DA;color:#B4382C;font-weight:500}
@@ -325,6 +329,27 @@ main{padding-bottom:110px}
 .toast.show{opacity:1;transform:translateX(-50%)}
 .demo{background:#FFE3A1;color:#5A3826;border-radius:12px;padding:8px 12px;margin-top:14px;font-size:14px;text-align:center}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ---------- phones: nothing sticks out sideways, and the radio + chat sit side by side as two small buttons at the bottom ---------- */
+html,body{overflow-x:hidden}
+.tabs[hidden]{display:none!important}   /* (the old tab bar: never shown) */
+.shelf .page,.cz .czIn > *{min-width:0}.shelf .radd input,.watch .radd input,.groc .radd input{min-width:0}
+@media (max-width:620px){.shelf .shcols{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:360px){.passport .slot{width:40px;height:40px}.passport .slot svg{width:30px;height:34px}.cz .mo{margin-left:0;max-width:100%;white-space:normal}.shelf .page h4{flex-wrap:wrap;row-gap:6px}.shelf .page h4 .mo{margin-left:0}.cz .czIn{padding-left:12px;padding-right:12px}}   /* very small phones */
+@media (max-width:760px){
+  main{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+  .radio.collapsed{width:calc(50vw - 22px);padding-top:0;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+  .radio.collapsed .ant,.radio.collapsed .handle,.radio.collapsed .feet,.radio.collapsed .knob,.radio.collapsed .lcd small{display:none}
+  .radio.collapsed .rbody{border-radius:20px;padding:6px;box-shadow:0 4px 0 #D97A9A,0 8px 14px rgba(0,0,0,.3)}
+  .radio.collapsed .rhead{padding:8px 10px}
+  .radio.collapsed .lcd{font-size:16px}
+  .chatbox.collapsed{width:calc(50vw - 22px);bottom:calc(12px + env(safe-area-inset-bottom,0px));right:calc(12px + env(safe-area-inset-right,0px));border-width:5px}
+  .chatbox.collapsed .ctag{display:none}
+  .chatbox.collapsed .chead{font-size:19px;padding:9px 10px}
+  .radio:not(.collapsed){z-index:9;width:calc(100vw - 24px);left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+  .chatbox:not(.collapsed){z-index:9;width:calc(100vw - 24px);right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+  .chatbox:not(.collapsed) .cframe{height:min(460px,62vh)}
+}
 </style>
 </head>
 <body>
@@ -375,7 +400,7 @@ main{padding-bottom:110px}
   </div>
   <div class="feet"><i></i><i></i></div>
 </div>
-<div id="ver">cafe website · version 11/29 j</div>
+<div id="ver">cafe website · version 11/30 a</div>
 <div class="chatbox collapsed" id="chatbox">
   <button class="chead" id="chatBtn" aria-expanded="false"><span class="cdot" id="chatDot"></span><span>cafe chat</span> <span class="ctag">website chat</span><span class="carrow">▲</span></button>
   <div class="cframe" id="chatFrame">
