@@ -400,7 +400,7 @@ html,body{overflow-x:hidden}
   </div>
   <div class="feet"><i></i><i></i></div>
 </div>
-<div id="ver">cafe website · version 11/30 a</div>
+<div id="ver">cafe website · version 11/30 b</div>
 <div class="chatbox collapsed" id="chatbox">
   <button class="chead" id="chatBtn" aria-expanded="false"><span class="cdot" id="chatDot"></span><span>cafe chat</span> <span class="ctag">website chat</span><span class="carrow">▲</span></button>
   <div class="cframe" id="chatFrame">
@@ -529,14 +529,20 @@ function fsDayStart() {   // when "today" started, by this place's own clock (th
 function fsToday(login, runningStarts) {   // today's shared sessions plus anything running now; null until the network has answered
   if (!FS.watch.has(login)) { FS.watch.add(login); clearTimeout(FS.pt); FS.pt = setTimeout(fsPull, 300); }
   if (!FS.ok) return null;
-  const now = Date.now(), d0 = fsDayStart(); let ms = 0;
-  (FS.by[login] || []).forEach((x) => { ms += Math.max(0, Math.min(x.e, now) - Math.max(x.s, d0)); });
-  (runningStarts || []).forEach((s) => { ms += Math.max(0, now - Math.max(s, d0)); });
-  return ms;
+  const now = Date.now(), d0 = fsDayStart();
+  // the same focus is often saved by several places (the website, your overlay, other streams), so overlapping
+  // times are joined together and counted once: today's total can never be more than the time since midnight
+  const spans = [];
+  (FS.by[login] || []).forEach((x) => { const a = Math.max(x.s, d0), b = Math.min(x.e, now); if (b > a) spans.push([a, b]); });
+  (runningStarts || []).forEach((s) => { const a = Math.max(s, d0); if (now > a) spans.push([a, now]); });
+  spans.sort((p, q) => p[0] - q[0]);
+  let ms = 0, cs = 0, ce = 0;
+  spans.forEach(([a, b]) => { if (a > ce) { ms += ce - cs; cs = a; ce = b; } else if (b > ce) ce = b; });
+  return ms + (ce - cs);
 }
 function fwToday(login){ fwDayCheck(); const now = Date.now(); let ms = (FW.v[login] || {}).ms || 0; const run = [];
   Object.keys(FW.t).forEach((k) => { if (k.split('|')[0] === login && FW.t[k].start) { ms += now - FW.t[k].start; run.push(FW.t[k].start); } });
-  const shared = fsToday(login, run); return shared == null ? ms : Math.max(shared, 0); }   // the same total everywhere · created and designed by lilmissboba
+  const shared = fsToday(login, run); return Math.min(shared == null ? ms : Math.max(shared, 0), Math.max(0, now - fsDayStart())); }   // never more than the time since midnight   // the same total everywhere · created and designed by lilmissboba
 function fwTotal(login, text){ const r = FW.t[fwKey(login, text)]; return r ? r.ms + (r.start ? Date.now() - r.start : 0) : 0; }
 const FW_ICON = '<svg class="fwi" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="9" r="5.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M6.4 1.9h3.2M12.3 4.4l1-1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path class="fwh" d="M8 9V5.9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>';
 function fwTag(login, text, running, done){ if (typeof FS !== "undefined" && !FS.watch.has(login)) { FS.watch.add(login); clearTimeout(FS.pt); FS.pt = setTimeout(fsPull, 800); } /*fs-watch*/ const k = fwKey(login, text); let r = FW.t[k]; if (!r && !running) return ''; if (!r) r = {ms: 0, start: 0};
