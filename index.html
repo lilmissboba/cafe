@@ -400,7 +400,7 @@ html,body{overflow-x:hidden}
   </div>
   <div class="feet"><i></i><i></i></div>
 </div>
-<div id="ver">cafe website · version 12/02 a</div>
+<div id="ver">cafe website · version 12/02 b</div>
 <div class="chatbox collapsed" id="chatbox">
   <button class="chead" id="chatBtn" aria-expanded="false"><span class="cdot" id="chatDot"></span><span>cafe chat</span> <span class="ctag">website chat</span><span class="carrow">▲</span></button>
   <div class="cframe" id="chatFrame">
@@ -518,7 +518,7 @@ async function fsPull() {
     FS.ok = true;
   } catch (e) {}
 }
-setInterval(() => { fsFlush(); fsPull(); }, 20000); setTimeout(fsPull, 3000);
+setInterval(() => { fsFlush(); if (!document.hidden) fsPull(); }, 20000); setTimeout(fsPull, 3000);   // (a tab in the background doesn't keep asking)
 function fsDayStart() {   // when "today" started, by this place's own clock (the same day it already uses for the daily total)
   const now = Date.now(); if (FS.ds && now - FS.dsAt < 60000) return FS.ds;
   const RD = Date, keyAt = (ms) => { class D extends RD { constructor(...a) { if (a.length) super(...a); else super(ms); } static now() { return ms; } }; globalThis.Date = D; try { return String((() => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Singapore", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()))()); } catch (e) { return ''; } finally { globalThis.Date = RD; } };
@@ -1606,9 +1606,9 @@ window.duckRadio = secs => {
   else { const { createClient } = await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm"); sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY); sb.auth.onAuthStateChange(ev => { if (ev === "SIGNED_IN" || ev === "SIGNED_OUT") setTimeout(boot, 0); }); }
   await boot();
   setInterval(() => { if (me && mine) addDueRepeats(); }, 60000);
-  setInterval(hereNow, 45000); document.addEventListener("visibilitychange", hereNow); window.addEventListener("focus", hereNow);   // repeating tasks pop on at their time while the page is open
+  setInterval(() => { if (!document.hidden) hereNow(); }, 45000); document.addEventListener("visibilitychange", () => { hereNow(); if (!document.hidden && me && editing < 0) loadMine().then(m => { if (m && !typing()) { mine = m; render(); } }).catch(() => {}); }); window.addEventListener("focus", hereNow);   // repeating tasks pop on at their time while the page is open
   const typing = () => { const a = document.activeElement; return !!a && a.id !== "chatInput" && (a.tagName === "INPUT" || a.tagName === "TEXTAREA" || a.tagName === "SELECT") && !["checkbox", "radio", "button", "submit"].includes(a.type); };
-  setInterval(async () => { if (me && editing < 0 && !typing()) { mine = await loadMine(); if (!typing()) render(); } renderOthers(); }, 10000);   // picks up changes made in the cafe (but never while you're typing)   // picks up changes made in the cafe
+  setInterval(async () => { if (document.hidden) return; if (me && editing < 0 && !typing()) { mine = await loadMine(); if (!typing()) render(); } renderOthers(); }, 10000);   // picks up changes made in the cafe (but never while you're typing)   // picks up changes made in the cafe
 })();
 </script>
 <script>
