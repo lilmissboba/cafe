@@ -400,7 +400,7 @@ html,body{overflow-x:hidden}
   </div>
   <div class="feet"><i></i><i></i></div>
 </div>
-<div id="ver">cafe website · version 12/02 b</div>
+<div id="ver">cafe website · version 12/06 a</div>
 <div class="chatbox collapsed" id="chatbox">
   <button class="chead" id="chatBtn" aria-expanded="false"><span class="cdot" id="chatDot"></span><span>cafe chat</span> <span class="ctag">website chat</span><span class="carrow">▲</span></button>
   <div class="cframe" id="chatFrame">
@@ -1106,6 +1106,7 @@ function waterHTML() {
 const GB_PER_PAGE = 10;
 let gbPage = 0;
 async function renderGuestbook() {
+  holdHeight($("guestbook"));
   const old = $("gbNote"), typed = old ? old.value : null, hadFocus = old && document.activeElement === old;
   try { return await renderGuestbookInner(); } finally {
     const n = $("gbNote"); if (n && typed !== null && typed !== n.value && (hadFocus || typed)) { n.value = typed; if (hadFocus) { n.focus(); n.setSelectionRange(typed.length, typed.length); } }
@@ -1183,6 +1184,7 @@ function render() {   // keeps whatever you're typing (task or book boxes) when 
   const changed = {};
   for (const e of document.querySelectorAll("#app input[id], #app textarea[id]")) { if (!["checkbox", "radio", "button", "submit"].includes(e.type)) { keep[e.id] = e.value; changed[e.id] = e.value !== e.defaultValue; } }   // every box you can type in (and whether you typed in it)
   { const a = document.activeElement; if (a && keep.hasOwnProperty(a.id)) { focusId = a.id; selS = a.selectionStart; selE = a.selectionEnd; } }
+  holdHeight($("app"));
   try { return renderInner(); } finally {
     applyTabs();
     for (const id of Object.keys(keep)) { const e = document.getElementById(id); if (e && keep[id] && (!e.value || (changed[id] && e.value === e.defaultValue))) e.value = keep[id]; }   // (boxes that start with something in them, like your water goal, keep what you typed too)
@@ -1289,8 +1291,14 @@ const miniTicket = r => { const t = r.tasks || [], cur = r.current == null ? -1 
       return `<li class="${x.done ? "done" : ""} ${cur === i ? "focus" : ""} ${x.urgent && !x.done ? "urgent" : ""}">${i + 1}. ${x.urgent && !x.done ? "❗" : ""}${esc(x.text)}${x.folder ? ` <span class="mf">${esc(x.folder)}</span>` : ""}${cur === i ? " ★" : ""}</li>`; }).join("") + (t.length > 6 ? `<li>+${t.length - 6} more</li>` : "") : `<li>sipping boba 🧋</li>`;
   return `<div class="ticket mini"><span class="clip"></span><div class="paper"><div class="nm">${esc(r.display || r.login)} <span class="pill">✓ ${pearlsOf(r)}</span>${r.web ? ` <span class="pill web" title="also on the website">💻</span>` : ""}${r.you ? ` <span class="pill pink">you ♡</span>` : ""}</div><ul>${body}</ul></div></div>`; };
 const noFocusHint = () => !mine ? "" : (mine.tasks || []).some(x => !x.done) ? `nothing picked to focus on yet ♡ tap <b>focus</b> on a task (or type <b>!focus 1</b> on stream)` : "";
+function holdHeight(el) {   // while a section redraws, it keeps its height for a moment, so the page never shrinks and jumps (firefox and opera scroll you up otherwise)
+  if (!el) return; const h = el.offsetHeight; if (!h) return;
+  el.style.minHeight = h + "px"; clearTimeout(el._hold); el._hold = setTimeout(() => { el.style.minHeight = ""; }, 600);
+}
 function pinboard(box, rows) {   // even columns: measure every ticket, then place the tallest first, each into whichever column is shortest
   const n = Math.max(1, Math.floor((box.clientWidth + 18) / 238));
+  const sig = n + "|" + rows.map(miniTicket).join(""); if (box._sig === sig && box.querySelector(".pcol")) return; box._sig = sig;   // nothing changed: leave it alone
+  holdHeight(box);
   box.innerHTML = Array.from({ length: n }, () => '<div class="pcol"></div>').join("");
   const cols = [...box.children], tpl = document.createElement("template");
   const items = rows.map((r, i) => { tpl.innerHTML = miniTicket(r).trim(); const nodes = [...tpl.content.childNodes];
