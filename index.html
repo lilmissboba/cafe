@@ -400,7 +400,7 @@ html,body{overflow-x:hidden}
   </div>
   <div class="feet"><i></i><i></i></div>
 </div>
-<div id="ver">cafe website · version 12/06 a</div>
+<div id="ver">cafe website · version 12/07 a</div>
 <div class="chatbox collapsed" id="chatbox">
   <button class="chead" id="chatBtn" aria-expanded="false"><span class="cdot" id="chatDot"></span><span>cafe chat</span> <span class="ctag">website chat</span><span class="carrow">▲</span></button>
   <div class="cframe" id="chatFrame">
@@ -1109,7 +1109,7 @@ async function renderGuestbook() {
   holdHeight($("guestbook"));
   const old = $("gbNote"), typed = old ? old.value : null, hadFocus = old && document.activeElement === old;
   try { return await renderGuestbookInner(); } finally {
-    const n = $("gbNote"); if (n && typed !== null && typed !== n.value && (hadFocus || typed)) { n.value = typed; if (hadFocus) { n.focus(); n.setSelectionRange(typed.length, typed.length); } }
+    const n = $("gbNote"); if (n && typed !== null && typed !== n.value && (hadFocus || typed)) { n.value = typed; if (hadFocus) { n.focus({ preventScroll: true }); n.setSelectionRange(typed.length, typed.length); } }
   }
 }
 async function renderGuestbookInner() {
@@ -1188,7 +1188,7 @@ function render() {   // keeps whatever you're typing (task or book boxes) when 
   try { return renderInner(); } finally {
     applyTabs();
     for (const id of Object.keys(keep)) { const e = document.getElementById(id); if (e && keep[id] && (!e.value || (changed[id] && e.value === e.defaultValue))) e.value = keep[id]; }   // (boxes that start with something in them, like your water goal, keep what you typed too)
-    if (focusId) { const e = document.getElementById(focusId); if (e) { e.focus(); try { e.setSelectionRange(selS, selE); } catch (er) {} } }
+    if (focusId) { const e = document.getElementById(focusId); if (e) { e.focus({ preventScroll: true }); try { e.setSelectionRange(selS, selE); } catch (er) {} } }
     { const eb = document.getElementById("editBox"); if (eb && editing >= 0) { const i = editing; eb.onkeydown = ev => { if (ev.key === "Enter") editTask(i, eb.value); if (ev.key === "Escape") { editing = -1; render(); } }; } }   // the rename box keeps working after a redraw
     // the water jug: its waves keep flowing through redraws, and a new level rises smoothly instead of jumping
     { const nl = document.querySelector(".card.water .wbody .lvl"); if (nl) { const target = nl.getAttribute("data-y");
@@ -1418,6 +1418,7 @@ window.cafeAudio = () => (cafeCtx = cafeCtx || new (window.AudioContext || windo
     if (st.running && st.auto) st.endAt = Date.now() + st.left * 1000; else st.running = false;
   }
   let lastLive = null;
+  const P = e => ({ set innerHTML(v) { if (e._h !== v) { e._h = v; e._t = null; e.innerHTML = v; } }, set textContent(v) { if (e._t !== v) { e._t = v; e._h = null; e.textContent = v; } } });   // the timer only rewrites words that actually changed (rewriting them twice a second made firefox and opera creep the page down)
   function drawLive(lp) {   // showing miss boba's stream timer
     const total = (lp.phase === "break" ? lp.breakMin : lp.focusMin) * 60, left = Math.max(0, Math.round((lp.paused ? lp.remaining : lp.endsAt - Date.now()) / 1000));
     // chime only when the stream timer actually runs out and flips focus <-> break,
@@ -1426,29 +1427,29 @@ window.cafeAudio = () => (cafeCtx = cafeCtx || new (window.AudioContext || windo
     if (lastLive && real(lastLive.phase) && real(lp.phase) && lastLive.phase !== lp.phase && !lastLive.paused && lastLive.left <= 5 && Date.now() - lastLive.at < 15000) chime(lp.phase === "focus");
     lastLive = { phase: lp.phase, paused: !!lp.paused, left, at: Date.now() };
     el("pomo").classList.toggle("brk", lp.phase === "break"); el("pomo").classList.add("following");
-    el("pLabel").innerHTML = `${lp.paused ? "paused" : lp.phase === "focus" ? "focus time" : "break time"}<small>🎥 miss boba's timer</small>`;
-    el("pSess").textContent = `session ${lp.round} of ${lp.sessions}`;
-    el("pTime").textContent = fmt(left);
+    P(el("pLabel")).innerHTML = `${lp.paused ? "paused" : lp.phase === "focus" ? "focus time" : "break time"}<small>🎥 miss boba's timer</small>`;
+    P(el("pSess")).textContent = `session ${lp.round} of ${lp.sessions}`;
+    P(el("pTime")).textContent = fmt(left);
     el("pBar").style.width = `${Math.min(100, 100 - left / total * 100)}%`;
     const t = mine && mine.tasks && mine.tasks[mine.current];
-    el("pTask").innerHTML = lp.phase === "focus" && t && !t.done ? `focusing on: <b>${esc(t.text)}</b>` : lp.phase === "break" ? "break time with the cafe ♡" : lp.phase === "focus" ? noFocusHint() : "";
-    el("pFollow").hidden = false; el("pFollow").textContent = "use my own timer";
+    P(el("pTask")).innerHTML = lp.phase === "focus" && t && !t.done ? `focusing on: <b>${esc(t.text)}</b>` : lp.phase === "break" ? "break time with the cafe ♡" : lp.phase === "focus" ? noFocusHint() : "";
+    el("pFollow").hidden = false; P(el("pFollow")).textContent = "use my own timer";
     document.title = `${fmt(left)} · ${lp.phase === "focus" ? "focus" : "break"} with miss boba`;
   }
   function draw() {
     const lp = window.streamPomo;
     if (lp && st.follow) { drawLive(lp); return; }
     lastLive = ""; el("pomo").classList.remove("following");
-    el("pFollow").hidden = !lp; el("pFollow").textContent = "🎥 follow miss boba's timer";
+    el("pFollow").hidden = !lp; P(el("pFollow")).textContent = "🎥 follow miss boba's timer";
     if (st.running) { st.left = Math.max(0, Math.round((st.endAt - Date.now()) / 1000)); if (st.left <= 0) { nextPart(); save(); } }
     el("pomo").classList.toggle("brk", st.phase === "break");
-    el("pLabel").textContent = st.done ? "all done ✨" : st.phase === "focus" ? "focus time" : "break time";
-    el("pSess").textContent = `session ${Math.min(st.sess, st.n)} of ${st.n}`;
-    el("pTime").textContent = fmt(st.left);
+    P(el("pLabel")).textContent = st.done ? "all done ✨" : st.phase === "focus" ? "focus time" : "break time";
+    P(el("pSess")).textContent = `session ${Math.min(st.sess, st.n)} of ${st.n}`;
+    P(el("pTime")).textContent = fmt(st.left);
     el("pBar").style.width = `${Math.min(100, 100 - st.left / total() * 100)}%`;
-    el("pStart").textContent = st.running ? "pause" : st.left < total() ? "resume" : "start";
+    P(el("pStart")).textContent = st.running ? "pause" : st.left < total() ? "resume" : "start";
     const t = mine && mine.tasks && mine.tasks[mine.current];
-    el("pTask").innerHTML = st.phase === "focus" && t && !t.done ? `focusing on: <b>${esc(t.text)}</b>` : st.phase === "break" ? "take a little break ♡" : st.phase === "focus" ? noFocusHint() : "";
+    P(el("pTask")).innerHTML = st.phase === "focus" && t && !t.done ? `focusing on: <b>${esc(t.text)}</b>` : st.phase === "break" ? "take a little break ♡" : st.phase === "focus" ? noFocusHint() : "";
     document.title = st.running ? `${fmt(st.left)} · ${st.phase === "focus" ? "focus" : "break"} · miss boba's cafe` : "miss boba's cafe · your task ticket";
   }
   el("pStart").onclick = () => {
@@ -1635,7 +1636,7 @@ new MutationObserver(() => { for (const id of DRAFT_BOXES) { const e = document.
   const RE = new RegExp("(" + Object.keys(WHICH).sort((a, b) => b.length - a.length).map(esc).join("|") + ")\uFE0F?", "g");
   const SKIP = "script,style,textarea,input,select,option,title,[data-nohd],#cafechat,#chatbox,.chatbox,#chatList";
   const st = document.createElement("style");
-  st.textContent = "img.hd{display:inline-block;height:1.15em;width:auto;vertical-align:-.2em;margin:0 .04em;pointer-events:none}";
+  st.textContent = "html,body{overflow-anchor:none}img.hd{display:inline-block;height:1.15em;width:1.15em;vertical-align:-.2em;margin:0 .04em;pointer-events:none}";
   document.head.appendChild(st);
   function swapText(node) {
     const t = node.nodeValue; if (!t) return; RE.lastIndex = 0; if (!RE.test(t)) return;
