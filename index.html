@@ -27,7 +27,7 @@ main{max-width:760px;margin:0 auto;padding:22px 16px 60px}
 .pomo .plabel{font:700 30px/1 Gaegu,cursive;color:#FBEFDD}.pomo.brk .plabel{color:#BDE8C9}
 .pomo .psess{font:700 18px Gaegu,cursive;color:#F2C98E}
 .pomo .ptime{font:600 76px/1.05 Fredoka,sans-serif;letter-spacing:1px;margin:6px 0 8px;font-variant-numeric:tabular-nums}
-.pomo .pbar{height:10px;border-radius:999px;background:rgba(251,239,221,.15);overflow:hidden}.pomo .pbar i{display:block;height:100%;width:0;background:#9CD3A8;border-radius:999px;transition:width .5s linear}
+.pomo .pbar{height:10px;border-radius:999px;background:rgba(251,239,221,.15);overflow:hidden}.pomo .pbar i{display:block;height:100%;width:0;background:#9CD3A8;border-radius:999px}
 .pomo.brk .pbar i{background:#F7B6C8}
 .pomo .ptask{min-height:22px;margin-top:8px;color:#EAD9C0;font-size:15px}.pomo .ptask b{color:#F7B6C8;font-weight:600}
 .pomo .pbtns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
@@ -46,8 +46,10 @@ main{max-width:760px;margin:0 auto;padding:22px 16px 60px}
 .twbar:hover{background:#ECDFFF}
 .twdot{width:10px;height:10px;border-radius:50%;background:#B9A6D6;flex:none}
 .twbar:not(.live) .twdot{display:none}
-.twbar.live .twdot{background:#E8384F;box-shadow:0 0 0 3px #FBD0D6;animation:liveair 1.6s ease-in-out infinite}
-@keyframes liveair{50%{box-shadow:0 0 0 5px #FBD0D6}}
+.twbar.live .twdot{position:relative;background:transparent}
+.twbar.live .twdot::before,.twbar.live .twdot::after{content:"";position:absolute;border-radius:50%}
+.twbar.live .twdot::before{inset:-3px;background:#FBD0D6;animation:liveair 1.6s ease-in-out infinite}.twbar.live .twdot::after{inset:0;background:#E8384F}
+@keyframes liveair{50%{transform:scale(1.25)}}
 .twtxt{flex:1;min-width:0}
 .twbtn{flex:none;background:#9146FF;color:#fff;border-radius:12px;padding:8px 14px;font-weight:600;box-shadow:0 3px 0 #6A2FD0}
 .ticket{position:relative;filter:drop-shadow(0 5px 0 rgba(0,0,0,.3))}
@@ -268,7 +270,8 @@ h3.sec{font:700 30px/1 Gaegu,cursive;color:var(--chalk);margin:34px 4px 12px}
 .water form{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 .water input{flex:1 1 140px;min-width:0;border:2px solid #CFE2F4;border-radius:12px;padding:9px 12px;font:500 16px Fredoka,sans-serif;color:var(--ink);background:#fff}
 .water .lvl{transition:transform 1s cubic-bezier(.3,1,.4,1)}
-.water .wave{animation:wWave 1.6s linear infinite}@keyframes wWave{to{transform:translateX(-20px)}}
+/* the jug wave moves in small steps, not 60 times a second (it only moves a pixel at a time anyway); the live/chat/radio dots pulse with a growing circle the graphics card draws by itself: they look the same, but the page stops redrawing nonstop */
+.water .wave{animation:wWave 1.6s steps(20) infinite}@keyframes wWave{to{transform:translateX(-20px)}}
 .big[disabled]{background:#E3F3E6;color:#3E8E5A;box-shadow:none;cursor:default}
 .gbcard{margin-top:28px;background:#FFF6E6;border-radius:20px;padding:16px 18px;box-shadow:0 6px 0 rgba(0,0,0,.3),inset 0 0 0 3px #E9DCCB}
 .gbtitle{font:700 32px/1.1 Gaegu,cursive;color:#5A3826;text-align:center;margin-bottom:10px}
@@ -283,8 +286,10 @@ h3.sec{font:700 30px/1 Gaegu,cursive;color:var(--chalk);margin:34px 4px 12px}
 .chatbox{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:8;width:min(360px,calc(100vw - 32px));background:#2E3B33;border:6px solid #5A3826;border-radius:18px;box-shadow:0 6px 0 rgba(0,0,0,.3),0 12px 18px rgba(0,0,0,.3)}
 .chatbox .chead{width:100%;display:flex;align-items:center;gap:9px;border:0;background:none;color:#FBEFDD;font:700 22px/1 Gaegu,cursive;padding:9px 12px;cursor:pointer}
 .chatbox .cdot{width:12px;height:12px;border-radius:50%;flex:none;background:#8E9A90;box-shadow:0 0 0 3px rgba(251,239,221,.12);transition:background .3s}
-.chatbox .cdot.on{background:#E8384F;box-shadow:0 0 0 3px #FBD0D6;animation:chatdot 1.4s ease-in-out infinite}
-@keyframes chatdot{50%{box-shadow:0 0 0 6px #FBD0D6}}
+.chatbox .cdot.on{position:relative;background:transparent;box-shadow:none}
+.chatbox .cdot.on::before,.chatbox .cdot.on::after{content:"";position:absolute;border-radius:50%}
+.chatbox .cdot.on::before{inset:-3px;background:#FBD0D6;animation:chatdot 1.4s ease-in-out infinite}.chatbox .cdot.on::after{inset:0;background:#E8384F}
+@keyframes chatdot{50%{transform:scale(1.33)}}
 .chatbox .ctag{font:500 12px Fredoka,sans-serif;color:#C9B8A2}
 .chatbox .carrow{margin-left:auto;font-size:12px;color:#F7B6C8;transition:transform .3s}
 .chatbox:not(.collapsed) .carrow{transform:rotate(180deg)}
@@ -311,8 +316,10 @@ h3.sec{font:700 30px/1 Gaegu,cursive;color:var(--chalk);margin:34px 4px 12px}
 .radio .rhead{width:100%;display:flex;align-items:center;gap:10px;border:0;background:#FFF6EE;border-radius:14px;padding:8px 12px;cursor:pointer;box-shadow:inset 0 0 0 2px #F2C3D2;font:600 16px Fredoka,sans-serif;color:#5A3826}
 .radio .lcd{flex:1;min-width:0;text-align:left;font:700 17px/1.1 Gaegu,cursive;color:#5A3826;letter-spacing:.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .radio .lcd small{font:600 15px Fredoka,sans-serif;color:#E890AB;margin-left:6px;letter-spacing:0}
-.radio .rdot{width:10px;height:10px;border-radius:50%;background:#D9C3A8;flex:none}.radio.playing .rdot{background:#E8635E;box-shadow:0 0 0 3px #FBD3D1;animation:onair 1.6s ease-in-out infinite}
-@keyframes onair{50%{box-shadow:0 0 0 5px #FBD3D1}}
+.radio .rdot{width:10px;height:10px;border-radius:50%;background:#D9C3A8;flex:none}.radio.playing .rdot{position:relative;background:transparent}
+.radio.playing .rdot::before,.radio.playing .rdot::after{content:"";position:absolute;border-radius:50%}
+.radio.playing .rdot::before{inset:-3px;background:#FBD3D1;animation:onair 1.6s ease-in-out infinite}.radio.playing .rdot::after{inset:0;background:#E8635E}
+@keyframes onair{50%{transform:scale(1.25)}}
 .radio .knob{width:22px;height:22px;border-radius:50%;flex:none;background:radial-gradient(circle at 35% 30%,#FFFFFF,#F2C3D2 60%,#E890AB);box-shadow:0 2px 0 #D97A9A;position:relative}
 .radio .knob::after{content:"";position:absolute;left:10px;top:3px;width:2px;height:7px;border-radius:1px;background:#C85A78}
 .radio .rarrow{font-size:12px;color:#C85A78;transition:transform .3s}.radio:not(.collapsed) .rarrow{transform:rotate(180deg)}
@@ -400,7 +407,7 @@ html,body{overflow-x:hidden}
   </div>
   <div class="feet"><i></i><i></i></div>
 </div>
-<div id="ver">cafe website · version 12/07 a</div>
+<div id="ver">cafe website · version 12/10 a</div>
 <div class="chatbox collapsed" id="chatbox">
   <button class="chead" id="chatBtn" aria-expanded="false"><span class="cdot" id="chatDot"></span><span>cafe chat</span> <span class="ctag">website chat</span><span class="carrow">▲</span></button>
   <div class="cframe" id="chatFrame">
@@ -711,7 +718,7 @@ let finPage = 0, readPage = 0;
 function shelfPatch(fn, msg) { mutateRow(row => { const b = row.books && Array.isArray(row.books.reading) ? row.books : { reading: [], finished: [] }; if (fn(b) === false) return null; return { books: b }; }, msg); }
 function addBook(title) {
   title = title.trim().replace(/^["']|["']$/g, "").slice(0, 80); if (!title) return;
-  shelfPatch(b => { if (b.reading.length >= 5) { toast("max 5 books at once, finish one first"); return false; } if (b.reading.some(x => x.t.toLowerCase() === title.toLowerCase())) { toast("already on your list 📖"); return false; } b.reading.push({ t: title, at: Date.now() }); }, "added to your shelf 📖");
+  shelfPatch(b => { if (b.reading.some(x => x.t.toLowerCase() === title.toLowerCase())) { toast("already on your list 📖"); return false; } b.reading.push({ t: title, at: Date.now() }); }, "added to your shelf 📖");
 }
 function addFinished(title) {
   title = title.trim().replace(/^["']|["']$/g, "").slice(0, 80); if (!title) return;
@@ -771,7 +778,7 @@ function bookshelfHTML() {   // looks like the bookshelf that pops up on stream 
     <div class="shcols">
       <div class="page"><h4>📖 reading now</h4>${rShown.map(({ x, i }) => `<div class="bkr"><i style="background:${bookColor(x.t)}"></i><div class="bt">${esc(x.t)}<small>#${i + 1} • started ${md(x.at)}</small></div><button class="soft" data-fin="${i}">finished ✓</button><button class="btn x" data-rmr="${i}" aria-label="remove">×</button></div>`).join("")}${b.reading.length ? "" : `<p class="empty">nothing yet ♡ add one below</p>`}${pad(rShown.length + (b.reading.length ? 0 : 1))}
         ${pager("read", readPage, rPages)}
-        ${b.reading.length < 5 ? `<form class="radd" id="bookForm"><input id="bookTitle" maxlength="80" placeholder="add a book you're reading" autocomplete="off"><button class="big">add</button></form>` : ""}</div>
+        ${true ? `<form class="radd" id="bookForm"><input id="bookTitle" maxlength="80" placeholder="add a book you're reading" autocomplete="off"><button class="big">add</button></form>` : ""}</div>
       <div class="page"><h4>✨ finished${fin.length ? ` <span class="n">${fin.length}</span>` : ""}<span class="mo">${monthName()}: ${month.length} 📚</span></h4>${shown.map(({ x, i }) => `<div class="bkr"><i style="background:${bookColor(x.t)}"></i><div class="bt">${esc(x.t)}<small>finished ${md(x.done)} ✓</small></div><button class="btn x" data-rmf="${i}" aria-label="remove">×</button></div>`).join("")}${fin.length ? "" : `<p class="empty">your finished books will live here 📖</p>`}${pad(shown.length + (fin.length ? 0 : 1))}
         ${pager("fin", finPage, finPages)}
         <form class="radd" id="doneForm"><input id="doneTitle" maxlength="80" placeholder="add a book you finished" autocomplete="off"><button class="big">add</button></form></div>
