@@ -214,6 +214,7 @@ h3.sec{font:700 30px/1 Gaegu,cursive;color:var(--chalk);margin:34px 4px 12px}
 .watch .wCheck{position:absolute;right:7px;top:7px;width:26px;height:26px;z-index:1}
 .watch .wNowTag{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);white-space:nowrap;background:#fff;color:#4F9A68;border-radius:999px;font:700 15px/1 Gaegu,cursive;padding:5px 10px 4px;z-index:1}
 .watch .wItem.nowing .wPoster{box-shadow:0 0 0 2.5px #78C08F,0 3px 8px rgba(40,100,60,.16)}
+.wfoc .wPoster{box-shadow:0 0 0 3px #F28CB1,0 0 14px rgba(242,140,177,.55)}.wfoc .wNowTag{background:#F28CB1;color:#fff}
 .watch .wName{margin-top:10px;text-align:center;font:600 16px/1.25 Fredoka,sans-serif;color:#3E2A1F;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;width:100%}
 .watch .wDate{margin-top:3px;font:700 16px/1.1 Gaegu,cursive;letter-spacing:.5px;color:#8C6E55;text-align:center;white-space:nowrap}
 .watch .wBtns{display:flex;gap:6px;margin-top:8px;align-items:center}
@@ -407,7 +408,7 @@ html,body{overflow-x:hidden}
   </div>
   <div class="feet"><i></i><i></i></div>
 </div>
-<div id="ver">cafe website · version 12/10 a</div>
+<div id="ver">cafe website · version 12/11 a</div>
 <div class="chatbox collapsed" id="chatbox">
   <button class="chead" id="chatBtn" aria-expanded="false"><span class="cdot" id="chatDot"></span><span>cafe chat</span> <span class="ctag">website chat</span><span class="carrow">▲</span></button>
   <div class="cframe" id="chatFrame">
@@ -847,7 +848,7 @@ function parseWatch(text) {   // "Dune (2021)", "The Office (tv)", "Up (movie)"
   return { t: t.slice(0, 80), year, kind };
 }
 
-const watchOrder = all => all.filter(w => w.status === "watching").concat(all.filter(w => w.status !== "watching").sort((a, b) => (b.done || b.at || 0) - (a.done || a.at || 0)));
+const watchOrder = all => all.filter(w => w.status === "watching" && w.focus).concat(all.filter(w => w.status === "watching" && !w.focus)).concat(   /* the one you're watching right now first */all.filter(w => w.status !== "watching").sort((a, b) => (b.done || b.at || 0) - (a.done || a.at || 0)));
 const WATCH_PER_PAGE = 8;   // 2 rows of 4, then ‹ previous / next ›
 let watchPageW = 0;
 const coverAsked = new Set();
@@ -857,12 +858,13 @@ function addWatchTitle(text, status) {
   watchPatch(list => {
     if (status === "watching" && list.some(x => x.status === "watching" && normT(x.t) === normT(w.t))) { toast("already on your shelf as watching 🍿"); return false; }
     const was = status === "done" ? list.find(x => x.status === "watching" && normT(x.t) === normT(w.t)) : null;
-    if (was) { was.status = "done"; was.done = Date.now(); return; }
-    const it = { t: w.t, at: Date.now(), status, kind: w.kind || "" }; if (status === "done") it.done = Date.now(); list.push(it);
+    if (was) { was.status = "done"; was.done = Date.now(); delete was.focus; return; }
+    const it = { t: w.t, at: Date.now(), status, kind: w.kind || "" }; if (status === "done") it.done = Date.now(); else { list.forEach(y => { delete y.focus; }); it.focus = true; } list.push(it);
   }, status === "done" ? "added to your watched ✓" : "watching now 🍿");
 }
-function finishWatch(i) { watchPatch(list => { const shown = watchOrder(list), x = shown[i]; if (!x || x.status !== "watching") return false; x.status = "done"; x.done = Date.now(); }, "finished it! ✓"); }
-function rewatch(i) { watchPatch(list => { const shown = watchOrder(list), x = shown[i]; if (!x || x.status === "watching") return false; x.status = "watching"; x.at = Date.now(); delete x.done; }, "watching it again 🍿"); }   // e.g. a new season
+function finishWatch(i) { watchPatch(list => { const shown = watchOrder(list), x = shown[i]; if (!x || x.status !== "watching") return false; x.status = "done"; x.done = Date.now(); delete x.focus; }, "finished it! ✓"); }
+function watchNow(i) { watchPatch(list => { const shown = watchOrder(list), x = shown[i]; if (!x || x.status !== "watching") return false; list.forEach(y => { delete y.focus; }); x.focus = true; }, "watching it right now 🍿"); }   // only one at a time
+function rewatch(i) { watchPatch(list => { const shown = watchOrder(list), x = shown[i]; if (!x || x.status === "watching") return false; x.status = "watching"; x.at = Date.now(); delete x.done; list.forEach(y => { delete y.focus; }); x.focus = true; }, "watching it again 🍿"); }   // e.g. a new season
 function removeWatch(i) { watchPatch(list => { const shown = watchOrder(list), x = shown[i]; if (!x) return false; list.splice(list.indexOf(x), 1); }, "taken off your watchlist"); }
 function lookUpCovers(items) {   // titles added here get their cover found and saved, so they show on stream too
   items.filter(w => !w.img && !coverAsked.has(normT(w.t))).slice(0, 4).forEach(w => {
@@ -877,9 +879,9 @@ function watchHTML() {
   watchPageW = Math.min(watchPageW, pages - 1);
   const shown = list.slice(watchPageW * WATCH_PER_PAGE, (watchPageW + 1) * WATCH_PER_PAGE);
   const mk = monthKey(Date.now()), doneList = list.filter(w => w.status !== "watching"), nowList = list.filter(w => w.status === "watching"), month = doneList.filter(w => monthKey(w.done || w.at) === mk).length;
-  const tile = (w, k) => { const i = watchPageW * WATCH_PER_PAGE + k, c = WATCH_COLORS[strHash(normT(w.t)) % WATCH_COLORS.length], now = w.status === "watching";
-    return `<div class="wItem${now ? " nowing" : ""}"><div class="wPoster${w.img ? " hasCover" : ""}" style="--g:linear-gradient(170deg,${c[0]},${c[1]})">${w.img ? `<img class="cv" src="${esc(w.img)}" alt="" onerror="this.parentNode.classList.remove('hasCover');this.remove()">` : ""}<span class="wNum">${i + 1}</span>${now ? `<span class="wNowTag">watching</span>` : `<img class="wCheck" src="${IC_CHECK}" alt="✓">`}</div>
-      <div class="wName" title="${esc(w.t)}">${esc(w.t)}</div><div class="wDate">${now ? `started ${md(w.at)}` : `finished ${md(w.done || w.at)} ✓`}</div><div class="wBtns">${now ? `<button class="soft" data-wfin="${i}">finished ✓</button>` : `<button class="soft" data-wagain="${i}" title="watching it again (like a new season)">↺ watching</button>`}<button class="btn x" data-wrm="${i}" aria-label="remove">×</button></div></div>`; };
+  const tile = (w, k) => { const i = watchPageW * WATCH_PER_PAGE + k, c = WATCH_COLORS[strHash(normT(w.t)) % WATCH_COLORS.length], now = w.status === "watching", foc = now && w.focus;
+    return `<div class="wItem${now ? " nowing" : ""}${foc ? " wfoc" : ""}"><div class="wPoster${w.img ? " hasCover" : ""}" style="--g:linear-gradient(170deg,${c[0]},${c[1]})">${w.img ? `<img class="cv" src="${esc(w.img)}" alt="" onerror="this.parentNode.classList.remove('hasCover');this.remove()">` : ""}<span class="wNum">${i + 1}</span>${now ? `<span class="wNowTag">${foc ? "▶ now" : "watching"}</span>` : `<img class="wCheck" src="${IC_CHECK}" alt="✓">`}</div>
+      <div class="wName" title="${esc(w.t)}">${esc(w.t)}</div><div class="wDate">${foc ? "watching right now" : now ? `started ${md(w.at)}` : `finished ${md(w.done || w.at)} ✓`}</div><div class="wBtns">${now && !foc ? `<button class="soft" data-wnow="${i}" title="what you're watching right now">▶ now</button>` : ""}${now ? `<button class="soft" data-wfin="${i}">finished ✓</button>` : `<button class="soft" data-wagain="${i}" title="watching it again (like a new season)">↺ watching</button>`}<button class="btn x" data-wrm="${i}" aria-label="remove">×</button></div></div>`; };
   const ghosts = shown.length ? (4 - shown.length % 4) % 4 : 4;   // just enough empty spots to finish the row
   let seed = (strHash(String(mine.login)) % 233280) || 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
   const cds = Array.from({ length: 5 }, (_, i) => `<span class="disc${i >= month ? " ghost" : ""}" style="--r:${Math.round(-30 + rnd() * 60)}deg"></span>`).join("");
@@ -1266,6 +1268,7 @@ function renderInner() {
   const bf = $("bookForm"); if (bf) bf.onsubmit = e => { e.preventDefault(); const t = $("bookTitle").value; $("bookTitle").value = ""; addBook(t); };
   const df = $("doneForm"); if (df) df.onsubmit = e => { e.preventDefault(); const t = $("doneTitle").value; $("doneTitle").value = ""; addFinished(t); };
   app.querySelectorAll("[data-wfin]").forEach(b => b.onclick = () => finishWatch(+b.dataset.wfin));
+  app.querySelectorAll("[data-wnow]").forEach(b => b.onclick = () => watchNow(+b.dataset.wnow));
   app.querySelectorAll("[data-wrm]").forEach(b => b.onclick = () => removeWatch(+b.dataset.wrm));
   app.querySelectorAll("[data-wagain]").forEach(b => b.onclick = () => rewatch(+b.dataset.wagain));
   app.querySelectorAll("[data-gtick]").forEach(b => b.onclick = () => { const i = +b.dataset.gtick; grocPatch(g => { if (!g[i]) return false; g[i].got = !g[i].got; }, null); });
