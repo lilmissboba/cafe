@@ -153,7 +153,7 @@ h3.sec{font:700 30px/1 Gaegu,cursive;color:var(--chalk);margin:34px 4px 12px}
 .passport .slot.on.fest{background:#FFF9F0;box-shadow:0 0 0 3.5px #F0C46A inset}
 .passport .slot svg{width:50px;height:54px;overflow:visible;flex:none}
 .passport .slot .badge{position:absolute;right:-7px;top:-9px;font-size:18px;line-height:1}
-.passport .pf{text-align:center;font:700 20px/1.3 Gaegu,cursive;letter-spacing:.5px;color:#7A5A45;margin:6px 0 12px}.passport .pf b{color:#E0587F;font-size:23px}
+.passport .pf{text-align:center;font:700 20px/1.3 Gaegu,cursive;letter-spacing:.5px;color:#7A5A45;margin:6px 0 12px}.resetBox{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:4px 8px;margin:10px auto 0;padding:8px 14px;width:fit-content;max-width:100%;border:2px dashed #F4C6D3;border-radius:999px;background:#FFF5F8;color:#8A5A6A;font-size:14px}.resetBox b{font-variant-numeric:tabular-nums;color:#D2557E;font-size:16px;min-width:7.5ch;text-align:center}.resetBox small{opacity:.75;font-size:12px}.passport .pf b{color:#E0587F;font-size:23px}
 @media (max-width:520px){.passport .slot{width:50px;height:50px}.passport .slot svg{width:40px;height:44px}.passport .pnm{font-size:26px}}
 
 /* tabs: one section at a time, so the page stays short */
@@ -408,7 +408,7 @@ html,body{overflow-x:hidden}
   </div>
   <div class="feet"><i></i><i></i></div>
 </div>
-<div id="ver">cafe website · version 12/11 a</div>
+<div id="ver">cafe website · version 12/13 a</div>
 <div class="chatbox collapsed" id="chatbox">
   <button class="chead" id="chatBtn" aria-expanded="false"><span class="cdot" id="chatDot"></span><span>cafe chat</span> <span class="ctag">website chat</span><span class="carrow">▲</span></button>
   <div class="cframe" id="chatFrame">
@@ -1051,8 +1051,23 @@ function passportHTML() {   // looks like the boba passport that pops up on stre
       <div class="pf">${full ? `you finished passport #${no}! 🎉` : `<b>${left}</b> more ${left === 1 ? "stamp" : "stamps"} until you finish passport #${no} 🧋`}</div>
       <div class="center">${done ? `<button class="big" disabled>checked in today ✓</button>` : `<button class="big" id="checkin">check in today 🧋</button>`}</div>
       <p class="hint center">one stamp a day, here or with !checkin on stream (they share the same passport)</p>
+      <div class="resetBox"><span>⏳ next check-in & gacha pull in</span><b class="resetIn">${resetText()}</b><small class="resetAt">${resetAtText()}</small></div>
     </div><div class="czTape l"></div></div>`;
 }
+/* ---------- countdown to the daily reset (midnight cafe time): check-ins, gacha pulls and today's counts all start fresh ---------- */
+function msToReset() {
+  const p = {}; new Intl.DateTimeFormat("en-GB", { timeZone: CAFE_TIMEZONE, hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" }).formatToParts(new Date()).forEach(x => p[x.type] = +x.value);
+  return Math.max(0, (86400 - ((p.hour % 24) * 3600 + p.minute * 60 + p.second)) * 1000 - new Date().getMilliseconds());
+}
+function resetText() { const t = Math.ceil(msToReset() / 1000), h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), sec = t % 60; return (h ? h + "h " : "") + (h || m ? String(m).padStart(h ? 2 : 1, "0") + "m " : "") + String(sec).padStart(2, "0") + "s"; }
+function resetAtText() { return "resets at " + new Date(Date.now() + msToReset()).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) + " your time"; }
+let resetWas = msToReset();
+setInterval(() => {   // only the numbers change each second (nothing else on the page is redrawn)
+  const left = msToReset();
+  if (left > resetWas + 60000) { try { if (typeof render === "function" && !(typeof typing === "function" && typing())) render(); } catch (e) {} }   // just passed midnight: the "check in today" button comes back
+  resetWas = left;
+  document.querySelectorAll(".resetIn").forEach(el => { const t = resetText(); if (el.textContent !== t) el.textContent = t; });
+}, 1000);
 /* ---------- my water jug (the same jug as !water on stream; it empties at midnight, cafe time) ---------- */
 const WATER_GOAL_ML = 2000, WATER_MAX_ADD_ML = 3000, WATER_MAX_DAY_ML = 6000;
 const fmtOz = ml => { const oz = ml / 29.5735; return `${oz < 10 && Math.round(oz * 10) % 10 ? oz.toFixed(1) : Math.round(oz)} fl oz`; };
