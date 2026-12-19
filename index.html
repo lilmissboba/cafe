@@ -283,7 +283,7 @@ h3.sec{font:700 30px/1 Gaegu,cursive;color:var(--chalk);margin:34px 4px 12px}
 .gbpages .soft{background:#FDE3EB;color:var(--pink)}.gbpages .soft:hover{background:#FBD3DF}.gbpages .soft[disabled]{opacity:.4;cursor:default}
 .gbe{display:flex;gap:8px;align-items:flex-start}.gbe b{font:600 17px Fredoka,sans-serif}.gbe small{display:block;color:var(--soft);font-size:14px;margin-top:2px;overflow-wrap:anywhere}
 /* cafe chat: a chalkboard bar in the corner; the little dot turns red when someone talks while it's closed */
-.chatbox .cm{position:relative}.chatbox .cdel{position:absolute;right:2px;top:2px;background:none;border:0;color:rgba(251,239,221,.45);font-size:16px;cursor:pointer;display:none}.chatbox .cm:hover .cdel{display:block}
+.chatbox .cm{position:relative}.chatbox .cdel{position:absolute;right:2px;top:2px;background:none;border:0;color:rgba(251,239,221,.45);font-size:16px;cursor:pointer;display:none}.cban{position:absolute;right:20px;top:3px;border:0;background:none;cursor:pointer;font-size:12px;padding:0 3px;color:#F7B6C8;font-weight:700;display:none}.cban.sure{display:block;background:#C64B6B;color:#fff;border-radius:8px}.chatbox .cm:hover .cdel{display:block}.chatbox .cm:hover .cban{display:block}
 .chatbox{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:8;width:min(360px,calc(100vw - 32px));background:#2E3B33;border:6px solid #5A3826;border-radius:18px;box-shadow:0 6px 0 rgba(0,0,0,.3),0 12px 18px rgba(0,0,0,.3)}
 .chatbox .chead{width:100%;display:flex;align-items:center;gap:9px;border:0;background:none;color:#FBEFDD;font:700 22px/1 Gaegu,cursive;padding:9px 12px;cursor:pointer}
 .chatbox .cdot{width:12px;height:12px;border-radius:50%;flex:none;background:#8E9A90;box-shadow:0 0 0 3px rgba(251,239,221,.12);transition:background .3s}
@@ -408,7 +408,7 @@ html,body{overflow-x:hidden}
   </div>
   <div class="feet"><i></i><i></i></div>
 </div>
-<div id="ver">cafe website · version 12/13 b</div>
+<div id="ver">cafe website · version 12/19 a</div>
 <div class="chatbox collapsed" id="chatbox">
   <button class="chead" id="chatBtn" aria-expanded="false"><span class="cdot" id="chatDot"></span><span>cafe chat</span> <span class="ctag">website chat</span><span class="carrow">▲</span></button>
   <div class="cframe" id="chatFrame">
@@ -454,7 +454,7 @@ const FW_KEY = 'missboba-focus:website';
 const FW = (() => { try { return JSON.parse(localStorage.getItem(FW_KEY)) || {}; } catch (e) { return {}; } })();
 FW.t = FW.t || {}; FW.v = FW.v || {};
 let fwDirty = false;
-const FWR = {};   // each task's focus as this place last saw it
+const FWR = {}; const FWX = {};   // when a timer was first seen running on a task that isn't focused any more   // each task's focus as this place last saw it
 // shared timers: each task carries "time so far | started at | last changed", so every overlay and the website show the same time
 function ftTick(t, run, now){ if (run && !t.fat) { t.fat = now; t.fup = now; return true; } if (!run && t.fat) { t.fms = (t.fms || 0) + Math.max(0, now - t.fat); t.fat = 0; t.fup = now; return true; } return false; }
 const ftEnc = (t) => (t && t.fup) ? Math.round(t.fms || 0) + '|' + Math.round(t.fat || 0) + '|' + Math.round(t.fup) + (t.fdn ? '|d' : '') : '';   // '|d': this round of a repeating task is finished
@@ -477,8 +477,11 @@ function fwSync(){   // every second: run or pause each task's stopwatch to matc
       }
       const was = obj.fat || 0;
       const prev = FWR[k]; FWR[k] = run;   // only this place's own focus changes start or stop the timer (never undo another stream's)
-      const go = run ? (!obj.fat && prev !== true) : (!!obj.fat && (prev === true || done));
-      if (go && ftTick(obj, run, now)) { if (!run && was) { fwAddDay(login, now - was); fsLog(login, k, was, now); } try { (() => { if (!mine) return; const want = mine.tasks.map((t) => ({text: t.text, fms: t.fms, fat: t.fat, fup: t.fup})); mutate((tasks) => { let ch = false; tasks.forEach((t) => { const x = want.find((y) => y.text === t.text); if (x && (x.fup || 0) > (t.fup || 0)) { t.fms = x.fms; t.fat = x.fat; t.fup = x.fup; ch = true; } }); return ch ? undefined : false; }); })(login); } catch (e) {} }
+      let go = run ? (!obj.fat && prev !== true) : (!!obj.fat && (prev === true || done)), stopAt = now;
+      if (!run && obj.fat && !go) {   // a stopwatch still running on a task nobody is focusing on (left over from before a refresh, or the focus moved on another stream): it stops after a minute, at the moment it was first seen unfocused
+        FWX[k] = FWX[k] || now; if (now - FWX[k] > 60000) { go = true; stopAt = Math.max(obj.fat, FWX[k]); }
+      } else delete FWX[k];
+      if (go && ftTick(obj, run, stopAt)) { if (!run) { obj.fup = now; delete FWX[k]; } if (!run && was) { fwAddDay(login, stopAt - was); fsLog(login, k, was, stopAt); } try { (() => { if (!mine) return; const want = mine.tasks.map((t) => ({text: t.text, fms: t.fms, fat: t.fat, fup: t.fup})); mutate((tasks) => { let ch = false; tasks.forEach((t) => { const x = want.find((y) => y.text === t.text); if (x && (x.fup || 0) > (t.fup || 0)) { t.fms = x.fms; t.fat = x.fat; t.fup = x.fup; ch = true; } }); return ch ? undefined : false; }); })(login); } catch (e) {} }
       if (obj.fup || FW.t[k]) { FW.t[k] = {ms: obj.fms || 0, start: obj.fat || 0, seen: now}; fwDirty = true; }
       return;
     }
@@ -1203,7 +1206,9 @@ function delTask(i) { mutate((t, st) => { if (!t[i]) return false; t.splice(i, 1
 function editTask(i, text) { text = text.trim().slice(0, 200); if (!text) { editing = -1; render(); return; } editSaving = true; mutate(t => { if (!t[i]) return false; t[i].text = text; }, "saved"); }
 
 /* ---------- drawing the page ---------- */
+let webBanned = false;
 function render() {   // keeps whatever you're typing (task or book boxes) when the page redraws, e.g. after you switch tabs and come back
+  if (webBanned) { $("app").innerHTML = `<div class="card center"><h2>you can't use the cafe website right now</h2><p class="hint">if you think this is a mistake, message miss boba ♡</p></div>`; return; }
   const keep = {}; let focusId = null, selS = 0, selE = 0;
   const changed = {};
   for (const e of document.querySelectorAll("#app input[id], #app textarea[id]")) { if (!["checkbox", "radio", "button", "submit"].includes(e.type)) { keep[e.id] = e.value; changed[e.id] = e.value !== e.defaultValue; } }   // every box you can type in (and whether you typed in it)
@@ -1394,6 +1399,9 @@ async function bootInner() {
   const { data } = await sb.auth.getSession();
   const s = data && data.session;
   me = s ? { id: String(s.user.user_metadata.provider_id || s.user.user_metadata.sub || ""), name: s.user.user_metadata.nickname || s.user.user_metadata.name || "" } : null;
+  webBanned = false;
+  if (me && sb.rpc && !DEMO) { try { const { data: bn, error } = await sb.rpc("is_web_banned"); webBanned = !error && bn === true; } catch (e) {} }   // banned by miss boba: nothing else loads
+  if (webBanned) { mine = null; render(); return; }
   try { const { error } = await sb.from("cafe_lists").select("pearls_day").limit(1); if (error) hasPearlsDay = false; } catch (e) { hasPearlsDay = false; }   // is the newest column there?
   mine = me ? await loadMine() : null;
   if (me && !mine && sb.rpc) {   // new here (maybe from another Miss Boba stream): make their ticket straight away
@@ -1532,8 +1540,13 @@ window.cafeAudio = () => (cafeCtx = cafeCtx || new (window.AudioContext || windo
     const el = document.createElement("div");
     el.className = "cm" + (login === HOST ? " host" : login === BOT ? " bot" : "");
     el.dataset.id = id || ""; el.dataset.user = uid || login; el.dataset.at = msg.at || Date.now();
-    el.innerHTML = `<span class="cn" style="color:${login === HOST ? "#F7B6C8" : login === BOT ? "#D6C2F2" : nameColor(color, login)}">${esc(name)}</span><div class="cb">${withEmotes(text, emotes)}</div>${msg.dbId && myLogin === HOST ? `<button class="cdel" title="remove this message">×</button>` : ""}`;
+    el.innerHTML = `<span class="cn" style="color:${login === HOST ? "#F7B6C8" : login === BOT ? "#D6C2F2" : nameColor(color, login)}">${esc(name)}</span><div class="cb">${withEmotes(text, emotes)}</div>${msg.dbId && myLogin === HOST ? `<button class="cdel" title="remove this message">×</button>` : ""}${myLogin === HOST && login && login !== HOST && login !== BOT ? `<button class="cban" title="ban from the website">🚫</button>` : ""}`;
     const del = el.querySelector(".cdel"); if (del) del.onclick = async () => { const { error } = await sb.rpc("delete_cafe_chat", { p_id: msg.dbId }); if (!error) { el.remove(); saved = saved.filter(x => x.id !== id); persist(); } };
+    const ban = el.querySelector(".cban"); if (ban) ban.onclick = async () => {   // tap once: "ban?", tap again within 4 seconds: banned from the website
+      if (!ban.classList.contains("sure")) { ban.classList.add("sure"); ban.textContent = "ban?"; setTimeout(() => { ban.classList.remove("sure"); ban.textContent = "🚫"; }, 4000); return; }
+      const { error } = await sb.rpc("ban_from_website", { p_login: login });
+      if (typeof toast === "function") toast(error ? "couldn't ban: " + (error.message || "run miss-bobas-cafe-bans.sql first") : `${name} is banned from the website`);
+    };
     const at = +el.dataset.at, after = [...list.children].find(c => +c.dataset.at > at);   // keep everything in time order
     if (after) list.insertBefore(el, after); else list.appendChild(el);
     while (list.children.length > MAX) list.firstElementChild.remove();
